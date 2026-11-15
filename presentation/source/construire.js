@@ -93,13 +93,12 @@ function barresH(s, items, x, y, w, h, o = {}) {
   s.addText([
     { text: "UNIVERSITÉ DE DOUALA", options: { bold: true, breakLine: true } },
     { text: "The University of Douala", options: { italic: true, color: GRIS, breakLine: true } },
-    { text: "École Nationale Supérieure Polytechnique de Douala (ENSPD)", options: { breakLine: true } },
-    { text: "Département de Génie Informatique", options: { bold: true } },
+    { text: "École Nationale Supérieure Polytechnique de Douala (ENSPD)" },
   ], { x: M + 2.5, y: 0.45, w: 6.2, h: 1.1, isTextBox: true, fontFace: B, fontSize: 14, color: INK, margin: 0, valign: "middle" });
   s.addText([
-    { text: "Mémoire de Master", options: { bold: true, color: FONCE, breakLine: true } },
-    { text: "Master of Science en Data Science", options: { breakLine: true } },
-    { text: "et Intelligence Artificielle (SDIA)" },
+    { text: "Mémoire de Master of Science", options: { bold: true, color: FONCE, breakLine: true } },
+    { text: "Sciences des données", options: { breakLine: true } },
+    { text: "et Intelligence Artificielle" },
   ], { x: 8.6, y: 0.45, w: W - M - 8.6, h: 1.1, isTextBox: true, fontFace: B, fontSize: 14, color: INK, margin: 0, align: "right", valign: "middle" });
   // double filet
   s.addShape(pres.shapes.LINE, { x: M, y: 1.78, w: W - 2 * M, h: 0, line: { color: FONCE, width: 2.25 } });
@@ -109,15 +108,15 @@ function barresH(s, items, x, y, w, h, o = {}) {
   texte(s, "Avantages, inconvénients et applications", { x: M, y: 4.2, w: W - 2 * M, h: 0.5, fontSize: 22, italic: true, color: GRIS });
   // bande basse : auteur et directeurs
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 5.15, w: W, h: 2.35, fill: { color: PALE }, line: { color: PALE } });
-  texte(s, "Dressé et présenté par", { x: M, y: 5.45, w: 5, h: 0.3, fontSize: 13, color: GRIS });
+  texte(s, "Présenté par", { x: M, y: 5.45, w: 5, h: 0.3, fontSize: 13, color: GRIS });
   texte(s, "KANA TIODONG Icare Brichel", { x: M, y: 5.75, w: 5.5, h: 0.45, fontFace: H, fontSize: 23, color: FONCE });
-  texte(s, "Année académique 2025-2026", { x: M, y: 6.55, w: 5, h: 0.35, fontSize: 14, color: GRIS });
-  texte(s, "Sous la co-direction de", { x: 6.9, y: 5.45, w: 5.7, h: 0.3, fontSize: 13, color: GRIS });
+  texte(s, "Douala, Cameroun • novembre 2026", { x: M, y: 6.55, w: 5.5, h: 0.35, fontSize: 14, color: GRIS });
+  texte(s, "Mémoire co-encadré par", { x: 6.9, y: 5.45, w: 5.7, h: 0.3, fontSize: 13, color: GRIS });
   s.addText([
-    { text: "Prof. Dr. habil. P. NJIONOU SADJANG", options: { bold: true, color: FONCE, breakLine: true } },
-    { text: "Professeur Associé, ENSPD", options: { color: GRIS, breakLine: true } },
-    { text: "Prof. Patrice TAKAM SOH", options: { bold: true, color: FONCE, breakLine: true } },
-    { text: "Professeur Associé, Université de Yaoundé 1", options: { color: GRIS } },
+    { text: "Prof. Dr. habil. P. Njionou Sadjang", options: { bold: true, color: FONCE, breakLine: true } },
+    { text: "Professeur associé, ENSPD", options: { color: GRIS, breakLine: true } },
+    { text: "Prof. Patrice Takam Soh", options: { bold: true, color: FONCE, breakLine: true } },
+    { text: "Professeur associé, Université de Yaoundé 1", options: { color: GRIS } },
   ], { x: 6.9, y: 5.78, w: 5.7, h: 1.3, isTextBox: true, fontFace: B, fontSize: 15, margin: 0, valign: "top" });
   bordure(s);
   s.addNotes(NOTES[0]);
@@ -187,14 +186,14 @@ function barresH(s, items, x, y, w, h, o = {}) {
   const s = page("Partie I. Fondements", "Élagage des composantes par l'EM variationnel");
   image(s, VIS("ellipses"), 0.9, 1.6, 11.5, 4.6);
   texte(s, "Mêmes données, six composantes permises : l'EM les garde toutes, le VB en conserve trois.", { x: M, y: 6.2, w: W - 2 * M, h: 0.4, fontSize: 19, color: INK, align: "center" });
-  source(s, "Jeu synthétique de référence (300 points, trois groupes), figure 1.4 du mémoire.");
+  source(s, "Jeu synthétique de référence (300 points, trois groupes), figure 4.2 du mémoire.");
 }
 
 // ═══════════════ 8. Poids ═══════════════
 {
   const s = page("Partie I. Fondements", "Poids des composantes après ajustement");
   image(s, VIS("poids"), M, 1.55, 8.4, 4.9, { align: "left" });
-  phrases(s, [["EM :", " six poids non nuls, dont deux groupes coupés en deux."],
+  phrases(s, [["EM :", " six composantes gardées, deux à 1 % de poids ; la partition reste proche des trois groupes (ARI 0,995)."],
               ["VB :", " trois poids de un tiers, et trois poids réduits à 0,001."]], 9.4, 2.4, 3.2, 3.5, 19);
   source(s, "Même ajustement que la diapositive précédente.");
 }
@@ -242,7 +241,7 @@ function barresH(s, items, x, y, w, h, o = {}) {
   const s = page("Partie II. Méthodologie", "Hypothèses de recherche");
   const rh = [["RH1", "Aucune supériorité générale de l'un sur l'autre"], ["RH2", "Le choix de K se déplace vers les priors et K max"],
               ["RH3", "Les intervalles du VB couvrent moins que leur niveau annoncé"], ["RH4", "À petit effectif, le VB dégénère moins, par l'effet des priors"],
-              ["RH5", "Un ajustement VB coûte plus qu'un ajustement EM"]];
+              ["RH5", "Un ajustement VB coûte plus qu'un ajustement EM, mais moins que le balayage EM-BIC"]];
   s.addTable([[{ text: "Hypothèse", options: { bold: true, color: BLANC, fill: { color: FONCE } } }, { text: "Énoncé", options: { bold: true, color: BLANC, fill: { color: FONCE } } }],
               ...rh.map(([a, b], i) => [{ text: a, options: { bold: true, color: FONCE, fill: { color: i % 2 ? PALE : BLANC } } }, { text: b, options: { color: INK, fill: { color: i % 2 ? PALE : BLANC } } }])],
     { x: M, y: 1.75, w: W - 2 * M, colW: [2.0, W - 2 * M - 2.0], rowH: 0.72, fontFace: B, fontSize: 20, valign: "middle", border: { type: "solid", pt: 0.75, color: LIGNE }, margin: [0.05, 0.15, 0.05, 0.15] });
@@ -273,7 +272,7 @@ function barresH(s, items, x, y, w, h, o = {}) {
       valGridLine: { color: "E6ECE8", size: 1 }, catGridLine: { style: "none" }, showValAxisTitle: true, valAxisTitle: "gain d'ARI du VB sur l'EM-BIC", valAxisTitleFontSize: 14, valAxisTitleColor: GRIS });
   phrases(s, [["Groupes qui se chevauchent ou dimension élevée :", " le VB retrouve mieux les groupes (différences démontrées, S1 et S5)."],
               ["Groupes séparés ou aberrations :", " les deux sont équivalents à la marge de 0,05 d'ARI."],
-              ["Petit effectif :", " le VB produit moins d'ajustements dégénérés (S6)."]], 8.7, 1.9, 3.9, 4.6, 18);
+              ["Sur les prix :", " le VB retrouve moins bien le nombre de régimes et prévoit moins bien hors échantillon (HP1, HP2)."]], 8.7, 1.9, 3.9, 4.6, 18);
   source(s, "Scénarios synthétiques répliqués. ARI : indice de Rand ajusté, accord entre groupes retrouvés et groupes vrais.");
 }
 
@@ -341,12 +340,30 @@ function barresH(s, items, x, y, w, h, o = {}) {
   source(s, "Extrême-Nord. Probabilité du régime de tension par marché ; alerte au-dessus de 0,5.");
 }
 
-// ═══════════════ 20. Guide de choix ═══════════════
+// ═══════════════ 20. Discussion : forces et limites (chapitre 5 du mémoire) ═══════════════
+{
+  const s = page("Partie III. Discussion", "Discussion : forces et limites");
+  [["Forces", VERT, M], ["Limites", AMBRE, 6.85]].forEach(([t, c, x]) => {
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 1.75, w: 5.75, h: 0.6, fill: { color: c }, line: { color: c } });
+    texte(s, t, { x: x + 0.25, y: 1.75, w: 5.3, h: 0.6, fontFace: H, fontSize: 22, color: BLANC, valign: "middle" });
+  });
+  phrases(s, [["Protocole commun :", " mêmes équations, même critère d'arrêt, mêmes relances, base EM-BIC."],
+              ["Tests déclarés à l'avance :", " 63 décisions, équivalence (TOST), Holm, puissance calculée."],
+              ["Calibrage écrit d'avance", " et écarts au protocole déclarés."],
+              ["Reproductible :", " tests automatiques, tableaux produits par le code."]], M + 0.1, 2.6, 5.55, 3.9, 17);
+  phrases(s, [["22 décisions non tranchées,", " dont 9 équivalences non démontrées."],
+              ["Jeu semi-synthétique tiré d'EM-BIC :", " peut avantager EM-BIC."],
+              ["Une période de test", " sur trois régions, régimes sans vérité terrain."],
+              ["Champ moyen conjugué seul,", " dimension au plus 20."]], 6.95, 2.6, 5.55, 3.9, 17);
+  source(s, "Chapitre 5 du mémoire (sections 5.3 et 5.4).");
+}
+
+// ═══════════════ 21. Guide de choix ═══════════════
 {
   const s = page("Conclusion", "Guide de choix");
   s.addShape(pres.shapes.OVAL, { x: 0.7, y: 2.65, w: 2.6, h: 1.9, fill: { color: FONCE }, line: { color: FONCE } });
   texte(s, "Situation", { x: 0.7, y: 2.65, w: 2.6, h: 1.9, fontFace: H, fontSize: 24, color: BLANC, align: "center", valign: "middle" });
-  const br = [["K connu", "EM ou VB"], ["Groupes qui se chevauchent", "VB"], ["Besoin d'une incertitude", "Bootstrap de l'EM-BIC"], ["Petit effectif", "Des priors : VB ou MAP-EM"]];
+  const br = [["K connu", "EM ou VB"], ["Groupes qui se chevauchent", "VB"], ["Besoin d'une incertitude", "Bootstrap EM-BIC, couverture < 90 %"], ["Petit effectif", "Des priors : VB ou MAP-EM"]];
   br.forEach(([c, r], i) => {
     const y = 1.8 + i * 1.12, yc = y + 0.4, y0 = 3.6, dy = yc - y0;
     s.addShape(pres.shapes.LINE, { x: 3.3, y: dy >= 0 ? y0 : yc, w: 1.0, h: Math.abs(dy), flipV: dy < 0, line: { color: LIGNE, width: 3 } });
@@ -359,13 +376,14 @@ function barresH(s, items, x, y, w, h, o = {}) {
   texte(s, "Dans tous les cas, comparer d'abord à une loi gaussienne simple.", { x: M, y: 6.3, w: W - 2 * M, h: 0.4, fontSize: 17, color: INK });
 }
 
-// ═══════════════ 21. Conclusion ═══════════════
+// ═══════════════ 22. Conclusion ═══════════════
 {
   const s = page("Conclusion", "Conclusion");
-  phrases(s, [["Pas de supériorité générale :", " le VB fait mieux sur des groupes qui se chevauchent, les deux sont équivalents ailleurs."],
+  phrases(s, [["Pas de supériorité générale :", " le VB fait mieux sur des groupes qui se chevauchent, moins bien sur les prix ; les deux sont équivalents ailleurs."],
               ["Le choix de K se déplace :", " il dépend des priors du VB et de K max."],
               ["La régularisation vient des priors :", " le MAP-EM obtient le même effet."],
-              ["L'incertitude du VB n'est pas calibrée :", " ses intervalles couvrent bien moins que leur niveau annoncé."]], M, 1.8, 11.6, 3.9, 21);
+              ["L'incertitude du VB n'est pas calibrée :", " ses intervalles couvrent bien moins que leur niveau annoncé."],
+              ["Le coût se compte en temps total :", " le pipeline EM-BIC coûte 2,6 à 5 fois un ajustement VB."]], M, 1.7, 11.6, 4.1, 19);
   texte(s, "Merci de votre attention.", { x: M, y: 5.9, w: W - 2 * M, h: 0.6, fontFace: H, fontSize: 26, color: VERT });
 }
 

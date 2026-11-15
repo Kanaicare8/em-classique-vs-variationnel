@@ -570,3 +570,16 @@ mention.
   avant la bibliographie ; lettres d'annexes mises à jour dans tout le texte.
 - **Résultat** : 135 pages au total, compilation sans erreur ni référence indéfinie. Sauvegarde :
   `sauvegardes/20261114-111138_structure_mkoo/`.
+
+## D-22 Présentation mise à jour d'après le mémoire restructuré (2026-11-15)
+
+- **Demande** : améliorer la présentation en fonction du nouveau PDF ; plan validé (« 1 oui, 2 oui, 3 oui »).
+- **Appliqué** (`presentation/source/construire.js` et `notes.js`) : page de garde alignée sur la page de titre ;
+  diapositive 7, figure 4.2 ; diapositive 8, partition de l'EM conforme au mémoire (deux composantes à 1 %, ARI
+  0,995) ; diapositive 12, RH5 complète ; diapositive 14, nuance des prix (HP1, HP2) ; nouvelle diapositive 20
+  « Discussion : forces et limites » (sections 5.3 et 5.4) ; guide de choix, réserve « couverture < 90 % » ;
+  conclusion complétée (prix, coût en temps total) ; notes de l'orateur mises à jour (22 notes), `NOTES.md` régénéré.
+- **Construction** : `npm install` (pptxgenjs 3.12.0), `node construire.js`, montage `animer.ps1` avec PowerPoint 2013
+  (sans erreur ; la transition Morph, propre aux versions récentes, peut s'afficher autrement dans cette version),
+  export PDF par PowerPoint. 22 diapositives ; diapositives 1, 8, 12, 14, 20, 21, 22 vérifiées en image.
+  Sauvegarde : `sauvegardes/20261115-085141_presentation/`.

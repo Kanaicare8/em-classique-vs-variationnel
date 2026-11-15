@@ -131,3 +131,5 @@ Outil, interface et usage (09/11) : vocabulaire pour non-spécialistes (probabil
 | 2026-11-14 | D-20 étape 3 : 139 → 131 pages (table des matières aux sections, annexes B, C, F, G archivées) ; compilation finale propre | lot 4 | `memoire/body.tex`, `memoire/main.tex`, `memoire/annexes_archivees.tex` | | relecture de l'étudiant |
 
 | 2026-11-14 | D-21 : structure et numérotation alignées sur le mémoire de référence (5 chapitres, annexes A à D avant la bibliographie, en-têtes « Chapitre N. Titre ») ; 135 pages | lot 4 | `memoire/main.tex`, `memoire/body.tex`, `memoire/liminaires.tex`, `memoire/abreviations.tex`, `memoire/introduction.tex` | | relecture de l'étudiant |
+
+| 2026-11-15 | D-22 : présentation mise à jour d'après le mémoire restructuré (22 diapositives, nouvelle diapositive Discussion, notes) | lot 5 | `presentation/` | | répétition de l'étudiant |

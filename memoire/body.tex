@@ -1296,10 +1296,16 @@ Les limites de la méthode et des résultats sont détaillées aux sections~\ref
 \addcontentsline{toc}{section}{Perspectives}
 Sur le plan expérimental : étendre la comparaison à la grande dimension avec des covariances structurées, éprouver l'irréversibilité de l'élagage par des initialisations adverses, réestimer les modèles de prix en fenêtre glissante et modéliser la persistance des régimes par un modèle de Markov caché tolérant les mois manquants. Sur le plan méthodologique : un critère d'élagage indépendant du seuil d'activité, l'ELBO des variantes de covariance, des familles variationnelles plus riches (flux normalisants) ou d'autres divergences que la KL inverse, et une confrontation des seuils de type $d/2$ à un posterior approché par MCMC. Sur le plan applicatif : tester le cas des prix sur les autres pays de la CEMAC et du bassin du lac Tchad couverts par la base du PAM, et confronter les alertes aux phases du Cadre Harmonisé avec les analystes de la sécurité alimentaire.
 
+%% ==== Bibliographie ====
+\printbibliography[title={Bibliographie}, heading=bibintoc]
+\markboth{Bibliographie}{}
+
 %% ==== Annexes ====
 \appendix
+\renewcommand{\thepage}{\thechapter-\arabic{page}}
 \chapter{Code source et dépôt}\label{ann:code}
-Les résultats de ce mémoire sont produits par les modules Python suivants, rangés dans le paquet \texttt{emvb/} : \texttt{algorithmes.py} (EM classique, MAP-EM, EM variationnel, ELBO, variantes, Baum-Welch, LDA, pLSA, métriques), \texttt{risque.py} (loi prédictive du VB, test de Diebold--Mariano), \texttt{statistique.py} (Wilcoxon exact, TOST, Holm, bootstrap), \texttt{comparaison.py} (protocole des bras, statistiques de comparaison), \texttt{hypotheses.py} (hypothèses déclarées), \texttt{parametres.py} et \texttt{calibrage.py} (registre et calibrage des paramètres), \texttt{scenarios.py} (scénarios synthétiques S1 à S10), \texttt{etape\_validation.py}, \texttt{etape\_illustrations.py} et \texttt{etape\_chronometrage.py} (validations du chapitre~\ref{chap:fondements} et expériences du chapitre~\ref{chap:methodologie}), \texttt{donnees.py} et \texttt{etape\_prix.py} (cas pratique des prix alimentaires), \texttt{etape\_texte.py} (comparaison pLSA contre LDA), \texttt{figures.py} et \texttt{tex\_tables.py} (figures et tableaux \LaTeX{} produits depuis les résultats), enfin \texttt{run.py}, \texttt{persistance.py} et \texttt{superviseur.py} (orchestration reprenable après interruption). Le dépôt complet, avec son jeu de tests (\texttt{tests/}), est publié sur GitHub (section A.1) ; l'étiquette Git et le DOI Zenodo de la version définitive restent à créer au moment de l'archivage. Le tableau suivant indique, pour chaque fonction de la bibliothèque, la section et l'équation correspondantes.
+\setcounter{page}{1}
+Les résultats de ce mémoire sont produits par les modules Python suivants, rangés dans le paquet \texttt{emvb/} : \texttt{algorithmes.py} (EM classique, MAP-EM, EM variationnel, ELBO, variantes, Baum-Welch, LDA, pLSA, métriques), \texttt{risque.py} (loi prédictive du VB, test de Diebold--Mariano), \texttt{statistique.py} (Wilcoxon exact, TOST, Holm, bootstrap), \texttt{comparaison.py} (protocole des bras, statistiques de comparaison), \texttt{hypotheses.py} (hypothèses déclarées), \texttt{parametres.py} et \texttt{calibrage.py} (registre et calibrage des paramètres), \texttt{scenarios.py} (scénarios synthétiques S1 à S10), \texttt{etape\_validation.py}, \texttt{etape\_illustrations.py} et \texttt{etape\_chronometrage.py} (validations du chapitre~\ref{chap:fondements} et expériences du chapitre~\ref{chap:methodologie}), \texttt{donnees.py} et \texttt{etape\_prix.py} (cas pratique des prix alimentaires), \texttt{etape\_texte.py} (comparaison pLSA contre LDA), \texttt{figures.py} et \texttt{tex\_tables.py} (figures et tableaux \LaTeX{} produits depuis les résultats), enfin \texttt{run.py}, \texttt{persistance.py} et \texttt{superviseur.py} (orchestration reprenable après interruption). Le dépôt complet, avec son jeu de tests (\texttt{tests/}), est publié sur GitHub (section A.1). Les résultats de ce mémoire sont ceux de la version de la branche principale de ce dépôt. Le tableau suivant indique, pour chaque fonction de la bibliothèque, la section et l'équation correspondantes.
 
 \begin{table}[H]
 \centering
@@ -1403,6 +1409,7 @@ Le corpus (sous-ensemble de 20 Newsgroups) est lu et prétraité par \texttt{don
 Pour tenir le volume du mémoire, quatre compléments sont archivés dans le dépôt et non reproduits ici : le détail du calcul de l'ELBO pour le GMM bayésien, terme par terme, avec le code correspondant ; la table de correspondance des symboles mathématiques ; des rappels sur le calcul matriciel, les lois de Wishart et de Dirichlet et la fonction digamma ; des exemples numériques (densité d'un GMM, conjugaison Dirichlet--Catégorielle, déroulement complet de l'EM et de l'EM variationnel sur huit observations). Leur source est le fichier \texttt{memoire/annexes\_archivees.tex} ; elles figurent aussi dans la version complète du mémoire, étiquette \texttt{v1.5} du dépôt.
 
 \chapter{Environnement logiciel et reproductibilité}
+\setcounter{page}{1}
 Les calculs dont les résultats figurent dans ce mémoire ont été exécutés sur une instance de calcul dans le nuage de 32 cœurs logiques et 61,6 Go de mémoire, louée à l'heure ; la machine personnelle de l'auteur n'a servi qu'à écrire le code et le document. À chaque lancement, \texttt{run.py} enregistre la machine et les logiciels (système, processeur, nombre de cœurs, mémoire, versions de Python et de PyTorch, commit Git du code exécuté, nombre de processus) dans \texttt{resultats/environnement.json} et ajoute une ligne à \texttt{resultats/environnement\_historique.jsonl}. Le tableau suivant est produit depuis ce fichier, sans saisie manuelle ; il regroupe les lancements par configuration.
 
 \tableauGenere{environnement}
@@ -1414,6 +1421,7 @@ Toutes les graines sont dérivées de façon déterministe du rôle de chaque ti
 Le protocole est entièrement scripté : \texttt{python run.py} réalise les expériences, écrit les tableaux (fichiers \texttt{.csv}) et les figures (\texttt{.html} interactifs et \texttt{.png}) ; la marche à suivre figure dans \texttt{docs/LANCEMENT.md}.
 
 \chapter{Registre des paramètres}
+\setcounter{page}{1}
 Le registre complet (chaque paramètre utilisé par le code, avec sa valeur, son statut, sa justification, ses références et l'étude de calibrage qui le fixe, section~\ref{sec:calibrage}) est produit par le code et archivé dans le dépôt du mémoire (annexe A, fichiers \texttt{emvb/parametres.py} et \texttt{resultats/tables/calibrage\_registre.csv}). Le tableau~\ref{tab:registre_resume} en donne les valeurs calibrées principales, lues dans \texttt{resultats/calibrage/}.
 
 \begin{table}[H]
@@ -1476,6 +1484,7 @@ Comparaison de prévision & Diebold-Mariano sur la série mensuelle & test par o
 }
 
 \chapter{Figures et tableaux complémentaires des résultats}
+\setcounter{page}{1}
 Cette annexe rassemble trois figures du chapitre~\ref{chap:resultats} et la sensibilité des décisions d'équivalence à la marge. Les tableaux descriptifs (moyennes par bras des scénarios S1 à S7, grille de $\alpha_0$ du scénario S8, moyennes du cas pratique par plan, effectif et bras, relevés de prix écartés) et la lecture détaillée de chaque décision sont produits par le code et archivés dans le dépôt du mémoire (annexe A) : fichiers \texttt{resultats/tables/scenarios\_resume.csv}, \texttt{S8\_alpha0.csv}, \texttt{prix\_resume.csv}, \texttt{prix\_releves\_ecartes.csv} et \texttt{memoire/tables/lecture\_*.tex}.
 
 \section{Figures des décisions et de la sélection du nombre de régimes}
@@ -1500,6 +1509,90 @@ Cette annexe rassemble trois figures du chapitre~\ref{chap:resultats} et la sens
 
 \tableauGenere{sensibilite_marges}
 
-%% ==== Bibliographie ====
-\printbibliography[title={Bibliographie}, heading=bibintoc]
-\markboth{Bibliographie}{}
+\chapter{Captures d'écran des applications}\label{ann:captures}
+\setcounter{page}{1}
+Cette annexe montre les deux applications tirées du cas pratique des prix alimentaires (avant-propos). Elles ne produisent aucun résultat du mémoire : les chiffres qui font foi sont ceux du chapitre~\ref{chap:resultats}. Les captures ont été faites le 15 décembre 2026 sur le poste du mémoire, dans un navigateur de 1\,440 pixels de large ; chaque image montre le haut de la page.
+
+\section{Application de présentation du cas pratique}
+L'application de présentation (dossier \texttt{demo/} du dépôt, lancée par \texttt{python demo/app.py}) suit le cas pratique pas à pas : données, régimes appris, probabilité d'alerte, bulletin du mois, évaluation d'un nouveau relevé et résultats du mémoire. Les pages « Régimes » et « Alerte » affichent des ajustements précalculés en essai rapide, signalés comme exploratoires par l'application elle-même ; la page « Résultats du mémoire » lit les décisions du calcul confirmatoire. La page « Nouveau relevé » n'est pas reproduite : elle demande un précalcul des tirages qui n'a pas été relancé pour cette annexe.
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/demo_donnees.png}}
+\caption{Application de présentation, page « Données » : relevés de prix du PAM utilisés par le cas pratique.}
+\label{fig:capt_demo_donnees}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/demo_regimes.png}}
+\caption{Application de présentation, page « Régimes » : choix du nombre de régimes par le BIC et profil des régimes (ajustements exploratoires, essai rapide).}
+\label{fig:capt_demo_regimes}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/demo_alerte.png}}
+\caption{Application de présentation, page « Alerte » : carte du mois et probabilité du régime de tension par marché, avec son intervalle à 90 \% (ajustements exploratoires, essai rapide).}
+\label{fig:capt_demo_alerte}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/demo_bulletin_mois.png}}
+\caption{Application de présentation, page « Bulletin du mois ».}
+\label{fig:capt_demo_bulletin}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/demo_resultats.png}}
+\caption{Application de présentation, page « Résultats du mémoire » : hypothèses déclarées et décisions lues dans le magasin du calcul confirmatoire.}
+\label{fig:capt_demo_resultats}
+\end{figure}
+
+\section{Outil de suivi des prix alimentaires}
+L'outil de suivi (dossier \texttt{bulletin/} du dépôt) reprend le modèle du mémoire, figé, pour publier chaque mois un bulletin des marchés. Il distingue trois rôles : administrateur, analyste et agent de collecte. Les relevés d'un agent n'entrent dans le bulletin qu'une fois validés par un analyste. Le calcul en ligne se fait en NumPy ; un test vérifie qu'il redonne les probabilités et les intervalles du mémoire. Les captures ont été faites sur une base de comptes vide, avec un compte administrateur fictif créé pour l'occasion.
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/outil_bulletin.png}}
+\caption{Outil de suivi, page « Bulletin » : marchés en alerte et à surveiller pour un mois, par région, avec l'évolution mensuelle.}
+\label{fig:capt_outil_bulletin}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/outil_marches.png}}
+\caption{Outil de suivi, page « Marchés » : prix et probabilité du régime de tension d'un marché dans le temps.}
+\label{fig:capt_outil_marches}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/outil_saisie.png}}
+\caption{Outil de suivi, page « Saisie » : relevé des trois prix d'un marché, lu immédiatement par le modèle.}
+\label{fig:capt_outil_saisie}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/outil_validation.png}}
+\caption{Outil de suivi, page « Validation » : relevés des agents à valider ou à rejeter par un analyste.}
+\label{fig:capt_outil_validation}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/outil_modele.png}}
+\caption{Outil de suivi, page « Modèle et fiabilité » : provenance du modèle et régimes appris par EM-BIC et VB-emp.}
+\label{fig:capt_outil_modele}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\includegraphics[width=0.86\textwidth]{figures/captures/outil_administration.png}}
+\caption{Outil de suivi, page « Administration » : comptes, extraits des données du PAM et journal des actions.}
+\label{fig:capt_outil_administration}
+\end{figure}
+

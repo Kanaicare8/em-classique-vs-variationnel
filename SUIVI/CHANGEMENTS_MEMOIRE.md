@@ -270,3 +270,25 @@ aucune ancienne valeur (66 %, 82 %) ne subsiste.
 
 Contrôles finaux : compilation complète (biber et deux passes) sans erreur ni référence indéfinie ; hypothèses RH1 à
 RH5, HP4, HP6, HP7 et HT1 citées autant de fois qu'avant la réduction ; aucun résultat chiffré modifié.
+
+## 2026-12-09 : renvoi corrigé dans la figure 3.1 (D-23)
+
+| Passage | Modification | Raison |
+|---|---|---|
+| Figure 3.1 (`figures_tikz/trois_niveaux.tex`) | « niveau 2, section 2.1.3 » → « niveau 2, section 3.4.3 » | numéro écrit à la main, devenu faux après la restructuration (D-21) ; le MAP-EM est décrit à la section 3.4.3 |
+
+## 2026-12-15 : pages liminaires ajoutées (D-26)
+
+| Passage | Modification | Raison |
+|---|---|---|
+| Début du document (`liminaires.tex`) | ajout, dans l'ordre : fiche de certification (i), déclaration d'originalité (ii), dédicace (iii) ; remerciements passent en iv ; avant-propos (v) inséré avant le résumé (vi) | pages usuelles du mémoire ENSPD, demandées par l'étudiant ; date et signatures laissées en pointillés |
+
+## 2026-12-15 : alignement sur le mémoire de M. Moukoko (D-27)
+
+| Passage | Modification | Raison |
+|---|---|---|
+| Remerciements | ajout : Dieu, Pr Ruben Martin MOUANGUÉ (directeur de l'ENSPD), membres du jury, laboratoire GISDIA, amis | choix de l'étudiant |
+| Avant-propos | réécrit sur le modèle de la référence : diplôme visé, origine du sujet, trois réalisations logicielles (`emvb`, application de présentation `demo/`, outil de suivi `bulletin/`), lecteur visé | les deux applications n'étaient citées nulle part |
+| Annexe A | « l'étiquette Git et le DOI Zenodo ... restent à créer » remplacé par « Les résultats de ce mémoire sont ceux de la version de la branche principale de ce dépôt. » | choix 5b |
+| Fin du document | bibliographie déplacée avant les annexes ; pages d'annexes numérotées A-1, B-1, ... | ordre de la référence (choix 4) |
+| Annexe E (nouvelle) | « Captures d'écran des applications » : 5 pages de la démo (page « Nouveau relevé » écartée : précalcul non lancé), 6 pages de l'outil de suivi (base de comptes temporaire, compte fictif, base réelle intacte) | choix 3b ; captures du 15/12/2026 |

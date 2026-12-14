@@ -5,6 +5,7 @@
 % 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}   % polices vectorielles (texte net à tout zoom et à l'impression)
 % caractères Unicode des tableaux générés (tex_tables.py)
 \DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
 \DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
@@ -185,34 +186,82 @@
 % =======================================================================
 % PAGE DE GARDE
 % =======================================================================
+\newgeometry{left=2cm,right=2cm,top=1.5cm,bottom=1.5cm}
+\definecolor{gardefond}{HTML}{CFE6F7}
+\definecolor{gardebord}{HTML}{6FA8DC}
+\definecolor{gardetitre}{HTML}{0B1F4B}
+\definecolor{gardebleu}{HTML}{1E4FA0}
+\newcommand{\etoiles}{\vspace{-1pt}{\tiny ********}\\[-1pt]}
 \begin{titlepage}
-\begin{center}
-{\Large Université de Douala}\\[4pt]
-{\large École Nationale Supérieure Polytechnique de Douala}
-
-\vspace{2.5cm}
-{\LARGE\bfseries Comparaison entre l'algorithme EM classique\\[4pt] et l'EM variationnel}\\[10pt]
-{\large\itshape Avantages, inconvénients et applications}
-
-\vspace{2cm}
-{\large Mémoire de Master of Science}\\[6pt]
-{\large Sciences des données et Intelligence Artificielle}
-
-\vspace{2cm}
-Présenté par\\[6pt]
-{\Large\bfseries KANA TIODONG Icare Brichel}
-
-\vspace{1.8cm}
-Mémoire co-encadré par\\[8pt]
-\begin{tabular}{@{}ll@{}}
-Prof. Dr. habil. P. Njionou Sadjang & Professeur associé, ENSPD \\
-Prof. Patrice Takam Soh & Professeur associé, Université de Yaoundé 1 \\
-\end{tabular}
+\singlespacing
+\centering
+% --- En-tête bilingue : français à gauche, anglais à droite, logos au-dessus ---
+\begin{minipage}[t]{0.47\textwidth}\centering\footnotesize
+\includegraphics[height=2.3cm]{logos/logo_enspd.png}\\[6pt]
+\textbf{RÉPUBLIQUE DU CAMEROUN}\\
+{\scriptsize\itshape Paix -- Travail -- Patrie}\\
+\etoiles
+\textbf{UNIVERSITÉ DE DOUALA}\\
+\etoiles
+\textbf{ÉCOLE NATIONALE SUPÉRIEURE}\\
+\textbf{POLYTECHNIQUE DE DOUALA}\\
+\etoiles
+\textbf{LABORATOIRE GISDIA}\\
+\textbf{BP : 2701 DOUALA}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering\footnotesize
+\includegraphics[height=2.3cm]{logos/logo_udo.png}\\[6pt]
+\textbf{REPUBLIC OF CAMEROON}\\
+{\scriptsize\itshape Peace -- Work -- Fatherland}\\
+\etoiles
+\textbf{THE UNIVERSITY OF DOUALA}\\
+\etoiles
+\textbf{NATIONAL HIGHER POLYTECHNIC}\\
+\textbf{SCHOOL OF DOUALA}\\
+\etoiles
+\textbf{GISDIA LABORATORY}\\
+\textbf{P.O. BOX : 2701 DOUALA}
+\end{minipage}
 
 \vfill
-Douala, Cameroun \textbullet{} novembre 2026
-\end{center}
+% --- Titre encadré ---
+\setlength{\fboxsep}{10pt}\setlength{\fboxrule}{0.8pt}
+\fcolorbox{gardebord}{gardefond}{\parbox{0.9\textwidth}{\centering\color{gardetitre}\LARGE\bfseries
+\setstretch{1.15}COMPARAISON ENTRE L'ALGORITHME EM CLASSIQUE ET L'EM VARIATIONNEL}}
+
+\vspace{0.45cm}
+{\color{gardebleu}\large Avantages, inconvénients et applications}\\[3pt]
+{\color{gardebleu}\normalsize Mémoire de Master of Science}
+
+\vspace{0.45cm}
+{\color{gardebleu}\bfseries Spécialité :} \textit{Sciences des données et Intelligence Artificielle}\\[2pt]
+{\color{gardebleu}\bfseries Laboratoire d'accueil :} \textit{GISDIA -- ENSPD / Université de Douala}
+
+\vfill
+Par\\[4pt]
+{\Large\bfseries KANA TIODONG Icare Brichel}\\[3pt]
+{\color{gardebleu}\bfseries\itshape Étudiant en Master 2 Sciences des données et Intelligence Artificielle}
+
+\vfill
+% --- Encadrement et jury ---
+{\raggedright\small
+\textbf{\underline{Sous la direction de :}}\\[4pt]
+\begin{tabular*}{\textwidth}{@{\hspace{0.6cm}}l@{\extracolsep{\fill}}r@{}}
+\textbf{Prof. Dr. habil. P. NJIONOU SADJANG} & Professeur associé, ENSPD \\[2pt]
+\textbf{Prof. Patrice TAKAM SOH} & Professeur associé, Université de Yaoundé 1 \\
+\end{tabular*}
+
+\vspace{0.6cm}
+\textbf{\underline{Devant le jury composé de :}}\\[10pt]
+\hspace{0.6cm}\textbf{Président :} \dotfill\\[12pt]
+\hspace{0.6cm}\textbf{Rapporteur :} \dotfill\\[12pt]
+\hspace{0.6cm}\textbf{Examinateur :} \dotfill\\[12pt]
+\hspace{0.6cm}\textbf{Date de soutenance :} \dotfill\par}
+
+\vfill
+{\color{gardebleu}\bfseries\itshape Année académique 2025--2026}
 \end{titlepage}
+\restoregeometry
 
 \pagenumbering{roman}
 

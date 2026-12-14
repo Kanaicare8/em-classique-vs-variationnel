@@ -583,3 +583,54 @@ mention.
   (sans erreur ; la transition Morph, propre aux versions récentes, peut s'afficher autrement dans cette version),
   export PDF par PowerPoint. 22 diapositives ; diapositives 1, 8, 12, 14, 20, 21, 22 vérifiées en image.
   Sauvegarde : `sauvegardes/20261115-085141_presentation/`.
+
+## D-23 Présentation complète de soutenance, fidèle au mémoire (2026-12-09)
+
+- **Demande** : un PowerPoint professionnel et complet où chaque chapitre, section, sous-section et sous-titre du
+  mémoire apparaît, avec toutes les figures et tous les tableaux, les équations importantes, les résultats exacts,
+  des notes de l'orateur pédagogiques, une version PDF et une matrice de contrôle ; « garder le même style ».
+- **Appliqué** : nouveau constructeur `presentation/source/soutenance.js` (même style que la pré-soutenance : fond
+  blanc, bordure, palette verte, Segoe, section du mémoire au-dessus du titre, plan en pied de page) ; contenu et notes
+  dans `presentation/source/contenu/` (intro_ch1, ch2_ch3, ch4, ch5_fin) ; tableaux convertis depuis
+  `memoire/tables` et `memoire/body.tex` (`tableaux_memoire.json`), inventaire des titres, figures, tableaux et
+  équations depuis `main.toc`, `main.lof`, `main.lot` (`inventaire_memoire.json`) ; schémas TikZ du mémoire rendus en
+  PNG (`visuels/memoire/`, renvois lus dans `main.aux`) ; images dédoublonnées (`dedoublonner.py`).
+- **Livrables** : `presentation/Soutenance_complete_Icare.pptx` (171 diapositives, notes sur chacune, annexes A à D en
+  réserve après « Merci de votre attention »), `Soutenance_complete_Icare.pdf`, `Matrice_controle.md` (chaque titre,
+  figure, tableau et équation numérotée → diapositives ; « tout est couvert »). La présentation de pré-soutenance
+  (`Presoutenance_Icare.pptx`) est conservée telle quelle.
+- **Contrôles** : 170 diapositives exportées en image et relues, puis la 3.4.3 ajoutée (formules du MAP-EM en diapositive dédiée) ; aucun tableau ne déborde (contrôle automatique par
+  PowerPoint) ; chiffres repris des tableaux et du texte du mémoire, aucun calcul relancé.
+- **Corrections trouvées pendant la relecture** : figure 3.1 (schéma TikZ) renvoyait à « section 2.1.3 », corrigé en
+  3.4.3 dans `memoire/figures_tikz/trois_niveaux.tex` (mémoire recompilé) ; la figure 4.6 montre l'EM régularisé,
+  dont la courbe baisse au début : la diapositive ne dit plus que « les deux courbes ne décroissent jamais » (seule
+  l'ELBO a cette garantie ; la monotonie de l'EM est vérifiée sans régularisation, tableau 4.1). La figure
+  `texte_decisions.png`, non numérotée dans le mémoire, est montrée avec cette mention.
+- Sauvegarde : `sauvegardes/20261209-174240_avant_soutenance_complete/`.
+
+## D-24 Version « 20 minutes » de la soutenance (2026-12-09)
+
+- **Constat** : 20 minutes d'exposé ; 52 diapositives (≈ 23 s chacune) ou plus sont intenables. Repère retenu : environ 1 minute par diapositive.
+- **Décision** : 25 diapositives d'exposé tirées de la présentation complète (D-23), temps visés 19 min 40, notes réécrites pour cet enchaînement (temps visé et cumul en tête de chaque note). Une seule diapositive nouvelle : « Plan de l'exposé ». Ensuite, un sommaire numéroté de la réserve, puis toutes les autres diapositives de la présentation complète (147) en réserve pour les questions.
+- **Mise en œuvre** : `presentation/source/selection_20min.js` (choix, temps, notes) ; mode sélection ajouté à `soutenance.js` (3e argument ; la matrice de contrôle n'est pas réécrite dans ce mode). Sorties : `presentation/Soutenance_20min_Icare.pptx` et `.pdf`, `presentation/Plan_20_minutes.md`.
+- **Chiffres** : uniquement ceux des diapositives existantes (donc du mémoire) ; aucun calcul relancé.
+
+## D-25 Présentation complète en bleu nuit, visuels pédagogiques ajoutés (2026-12-10)
+
+- **Demande** : présentation complète, ordre du mémoire, design « bleu nuit et bleu », fond clair, visuels riches, notes pédagogiques, PDF et matrice de vérification.
+- **Décision** : même contenu que D-23 (chaque titre, figure, tableau et équation numérotée du mémoire), thème bleu activé par `THEME=bleu` dans `soutenance.js` (palette bleu nuit 0B1F3A, bleu 1F4E8C, bleu clair 3A7BD5 ; bandeau supérieur et trait vertical à la place de la bordure ondulée). Trois diapositives visuelles ajoutées au chapitre 1 (schémas calculés en forme close, étiquetés « aucun résultat ») : 1.4.2 densité d'un mélange, 1.5 prior de Dirichlet selon α₀, 1.8.1 un point contre une loi.
+- **Visuels** : `visuels.py` produit `visuels_bleu/` avec `THEME=bleu` ; le nuage du contexte est recoloré (teinte seulement), le magasin de résultats n'étant pas sur ce poste ; aucun calcul relancé.
+- **Sorties** : `presentation/Soutenance_Icare_bleu.pptx` et `.pdf` (174 diapositives), `presentation/Matrice_controle_bleu.md` (tout couvert). La version verte (D-23) reste inchangée.
+
+## D-26 Pages liminaires complétées (2026-12-15)
+
+- **Demande** : « finaliser complètement, ajouter les pages qu'il n'y a pas encore ». Constat : aucun passage à compléter dans le corps ; manquaient des pages de début.
+- **Choix de l'étudiant** : fiche de certification, déclaration d'originalité, dédicace (« À ma famille »), avant-propos.
+- **Appliqué** : `memoire/liminaires.tex` ; avant-propos rédigé uniquement avec les faits de la page de titre (ENSPD, Université de Douala, Master SDIA, GISDIA, 2025-2026, encadreurs). 140 pages au total. Sauvegarde : `sauvegardes/20261215-000742_avant_pages_liminaires/`.
+- **Suite** : l'étudiant fournit le mémoire d'un ami pour repérer d'autres pages manquantes.
+
+## D-27 Alignement sur le mémoire de M. Moukoko, version finale (2026-12-15)
+
+- **Source** : `mémoiremkoooo.pdf` (188 pages), fourni par l'étudiant.
+- **Choix de l'étudiant** : 1 remerciements (Dieu, directeur de l'ENSPD, jury, GISDIA, amis) ; 2 avant-propos présentant les applications ; 3b captures faites par Claude ; 4 bibliographie avant les annexes ; 5b phrase réécrite plutôt que DOI Zenodo ; 6 dédicace inchangée.
+- **Appliqué** : voir `CHANGEMENTS_MEMOIRE.md`. 152 pages au total. Remplace, pour l'ordre de fin de document, ce que D-21 avait retenu (annexes avant la bibliographie). Paquets installés pour les captures : SQLAlchemy, selenium (non utilisé), websocket-client. Sauvegarde : `sauvegardes/20261215-003126_avant_comparaison_ami/`.

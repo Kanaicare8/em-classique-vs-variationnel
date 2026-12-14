@@ -1,6 +1,110 @@
 % Pages liminaires exigées par le canevas de l'école : résumé (FR et EN) et abréviations.
 % Chiffres repris des tableaux générés (tables/bilan_recherche, prix_decisions, cout_selection, S9_variance).
 
+% ----------------------------------------------------------------------
+% Fiche de certification
+% ----------------------------------------------------------------------
+\chapter*{Fiche de certification}
+\addcontentsline{toc}{chapter}{Fiche de certification}
+Nous soussignés,
+
+\begin{itemize}
+\item Prof. Dr. habil. P. NJIONOU SADJANG, Professeur associé à l'École Nationale Supérieure Polytechnique de Douala ;
+\item Prof. Patrice TAKAM SOH, Professeur associé à l'Université de Yaoundé 1,
+\end{itemize}
+
+certifions que le présent mémoire intitulé « \textit{Comparaison entre l'algorithme EM classique et l'EM variationnel : avantages, inconvénients et applications} » a été réalisé par \textbf{KANA TIODONG Icare Brichel}, étudiant en Master 2 Sciences des données et Intelligence Artificielle à l'École Nationale Supérieure Polytechnique de Douala (Université de Douala), sous notre co-encadrement, au cours de l'année académique 2025-2026.
+
+Nous attestons que ce travail est original et autorisons sa présentation devant le jury en vue de l'obtention du diplôme de Master of Science en Sciences des données et Intelligence Artificielle.
+
+\vspace{1.5cm}
+\noindent Fait à Douala, le \makebox[4cm]{\dotfill}
+
+\vspace{1.2cm}
+\noindent
+\begin{tabular*}{\textwidth}{@{}p{0.46\textwidth}@{\extracolsep{\fill}}p{0.46\textwidth}@{}}
+\centering\textbf{Le co-encadreur} & \centering\textbf{Le co-encadreur} \tabularnewline[2.8cm]
+\centering Prof. Dr. habil. P. NJIONOU SADJANG & \centering Prof. Patrice TAKAM SOH \tabularnewline
+\end{tabular*}
+
+% ----------------------------------------------------------------------
+% Déclaration d'originalité
+% ----------------------------------------------------------------------
+\chapter*{Déclaration d'originalité}
+\addcontentsline{toc}{chapter}{Déclaration d'originalité}
+Je soussigné, \textbf{KANA TIODONG Icare Brichel}, étudiant en Master 2 Sciences des données et Intelligence Artificielle à l'École Nationale Supérieure Polytechnique de Douala, déclare sur l'honneur que le présent mémoire intitulé « \textit{Comparaison entre l'algorithme EM classique et l'EM variationnel : avantages, inconvénients et applications} » est le fruit de mon travail personnel, réalisé sous la direction de mes co-encadreurs.
+
+Je certifie que :
+\begin{itemize}
+\item ce travail n'a pas été présenté antérieurement, en tout ou en partie, en vue de l'obtention d'un autre diplôme ;
+\item toutes les sources utilisées (ouvrages, articles, données, logiciels) sont citées dans le texte et répertoriées dans la bibliographie ;
+\item les résultats présentés proviennent des expériences décrites dans ce document et n'ont été ni inventés ni modifiés ;
+\item les données du cas pratique sont des données publiques, utilisées conformément à leurs conditions de diffusion.
+\end{itemize}
+
+Je suis conscient que toute fraude ou tout plagiat avéré m'expose aux sanctions prévues par les règlements de l'Université de Douala.
+
+\vspace{1.5cm}
+\noindent Fait à Douala, le \makebox[4cm]{\dotfill}
+
+\vspace{1.2cm}
+\hfill\begin{minipage}{0.45\textwidth}\centering
+\textbf{L'étudiant}\\[2.8cm]
+KANA TIODONG Icare Brichel
+\end{minipage}
+
+% ----------------------------------------------------------------------
+% Dédicace
+% ----------------------------------------------------------------------
+\chapter*{Dédicace}
+\addcontentsline{toc}{chapter}{Dédicace}
+\vspace*{\fill}
+\begin{flushright}
+{\Large\itshape À ma famille,}
+
+\bigskip
+{\large\itshape pour son soutien constant.}
+\end{flushright}
+\vspace*{\fill}
+
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+Au terme de la rédaction de ce mémoire, il m'est agréable d'exprimer ma reconnaissance envers toutes les personnes et institutions qui, de près ou de loin, ont contribué à sa réalisation.
+
+Je rends avant tout grâce à Dieu, pour la santé, la force et la persévérance qu'il m'a accordées tout au long de ce travail.
+
+J'adresse mes remerciements respectueux au Professeur Ruben Martin MOUANGUÉ, Directeur de l'École Nationale Supérieure Polytechnique de Douala, pour la qualité de la formation dispensée au sein de l'école qu'il dirige.
+
+Je remercie les membres du jury, qui ont accepté d'évaluer ce travail : son président, pour l'honneur qu'il me fait en présidant cette soutenance, le rapporteur, pour le temps consacré à la lecture critique de ce mémoire, et l'examinateur, pour ses remarques, qui contribueront à l'améliorer.
+
+Je tiens à remercier le Professeur Patrice Takam Soh, Professeur Associé à l'Université de Yaoundé 1, pour la qualité de son encadrement, sa disponibilité constante, ses conseils avisés et la rigueur scientifique qu'il a su m'inculquer tout au long de ce travail.
+
+Mes remerciements s'adressent également au Professeur P. Njionou Sadjang, Professeur Associé à l'École Nationale Supérieure Polytechnique de Douala, pour avoir accepté de co-encadrer ce mémoire, pour son regard critique et ses orientations méthodologiques précieuses qui ont permis de structurer et d'enrichir ce travail.
+
+Mes remerciements vont aussi au Laboratoire GISDIA, qui a accueilli ce travail, ainsi qu'à l'ensemble du corps enseignant du Département de Génie Informatique de l'ENSPD, et plus particulièrement aux enseignants du Master en Sciences des données et Intelligence Artificielle, pour la qualité de la formation dispensée durant ces deux années.
+
+J'adresse aussi mes sincères remerciements à mes camarades de promotion du Master 2 SDIA pour les échanges constructifs, l'entraide et la solidarité qui ont marqué notre parcours commun.
+
+Je remercie de tout cœur ma famille et mes proches, pour leur soutien moral et leurs encouragements constants, ainsi que mes amis, pour leur présence et leurs encouragements tout au long de ce parcours.
+
+Enfin, je remercie toutes les personnes qui ont contribué, d'une manière ou d'une autre, à l'aboutissement de ce travail.
+
+\chapter*{Avant-propos}
+\addcontentsline{toc}{chapter}{Avant-propos}
+Le présent mémoire est soumis en vue de l'obtention du diplôme de Master of Science en Sciences des données et Intelligence Artificielle de l'École Nationale Supérieure Polytechnique de Douala (ENSPD), Université de Douala, au titre de l'année académique 2025-2026. Il a été préparé au Laboratoire GISDIA, sous la direction du Professeur Dr. habil. P. NJIONOU SADJANG et du Professeur Patrice TAKAM SOH.
+
+Le sujet est né d'un constat. Les modèles de mélange servent à lire des structures cachées dans les données, et deux algorithmes se disputent leur estimation : l'EM classique et l'EM variationnel. Le second est souvent présenté comme le plus fiable, parce qu'il choisirait seul le nombre de groupes et mesurerait son incertitude. Ce travail ne tient aucun de ces avantages pour acquis : il les met à l'épreuve par des tests déclarés avant l'exécution, sur des données contrôlées puis sur un problème réel, l'alerte sur les prix des denrées de base au Cameroun.
+
+Le travail ne se limite pas au présent document. Il comprend aussi trois réalisations logicielles, dont le code est publié dans le dépôt décrit à l'annexe~\ref{ann:code} :
+\begin{itemize}
+\item la bibliothèque \texttt{emvb}, qui implémente en PyTorch l'EM classique, le MAP-EM et l'EM variationnel à partir des mêmes équations, ainsi que les scénarios, les tests statistiques, le calibrage et l'orchestration reprenable des expériences, avec son jeu de tests ;
+\item une application de présentation du cas pratique, en six pages (données, régimes, alerte, bulletin du mois, nouveau relevé, résultats du mémoire), qui montre pas à pas comment un mélange gaussien lit les prix des marchés ;
+\item un outil de suivi des prix alimentaires, qui publie chaque mois un bulletin des marchés en alerte, permet aux agents de saisir des relevés et aux analystes de les valider, et donne pour chaque marché la probabilité d'un régime de tension avec son intervalle à 90 \%.
+\end{itemize}
+Les captures d'écran de ces applications sont reproduites à l'annexe~\ref{ann:captures}.
+
+Le mémoire s'adresse à un lecteur familier de la statistique et de l'apprentissage automatique. Les notions propres aux modèles à variables latentes, à l'inférence bayésienne et à l'inférence variationnelle sont introduites au chapitre~\ref{chap:fondements} ; les notations et abréviations sont regroupées dans la liste qui précède l'introduction générale.
+
 \chapter*{Résumé}
 \addcontentsline{toc}{chapter}{Résumé}
 Ce mémoire compare l'algorithme EM classique et l'EM variationnel (VB en champ moyen) pour les modèles de mélange, avec deux références : l'EM dont le nombre de composantes est choisi par le BIC (EM-BIC) et un MAP-EM qui porte les mêmes priors que le VB. Les deux algorithmes sont implémentés en PyTorch à partir des mêmes équations et du même critère d'arrêt, avec des paramètres fixés par un calibrage écrit à l'avance. Cinq hypothèses de recherche sont mises à l'épreuve par 63 tests déclarés avant l'exécution (équivalence ou différence, correction de Holm par famille), sur dix scénarios synthétiques répliqués, sur un cas réel, l'alerte sur les prix des denrées de base au Cameroun (données du PAM, 2021-2026), et sur une comparaison pLSA contre LDA. Aucune supériorité générale n'est démontrée. Le VB et l'EM-BIC sont équivalents quand les groupes sont séparés ou contaminés par des aberrations ; le VB fait mieux quand les groupes se chevauchent ou que la dimension croît, mais moins bien sur les prix, où aucune méthode ne prévoit mieux qu'une loi gaussienne. Le nombre de composantes du VB dépend surtout de la concentration du prior de Dirichlet (69 \% de la variance). Ses intervalles de crédibilité couvrent 22 \% et 64 \% des valeurs vraies pour un niveau nominal de 90 \%. Le VB produit moins d'ajustements dégénérés que l'EM, comme le MAP-EM, ce qui attribue cet effet aux priors. Enfin, le pipeline EM-BIC coûte 2,6 à 5 fois le temps d'un VB. Le VB ne bat donc pas l'EM : il déplace la sélection du nombre de composantes vers ses hyperparamètres.

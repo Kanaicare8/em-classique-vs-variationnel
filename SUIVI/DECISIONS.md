@@ -346,7 +346,8 @@ mention.
   détaillées décision par décision (scénarios, prix, texte) et `sensibilite_marges` ; le chapitre garde les tableaux
   de décision et des synthèses rédigées. Résultat : introduction page 3, conclusion jusqu'à la page 114, soit 112
   pages, à la limite. Corrections de génération au passage : en-têtes `N_k` et `K_ref`, note de `prix_complet`
-  (`ef` lu comme retour chariot), valeur de `tol_rel` du registre ; renvois `tab:1_2`, `tab:1_4`, `tab:1_5`
+  (`
+ef` lu comme retour chariot), valeur de `tol_rel` du registre ; renvois `tab:1_2`, `tab:1_4`, `tab:1_5`
   devenus `tab:t1_*`. Compilation : 0 erreur, aucune référence indéfinie, 168 pages au total.
 
 ## D-19 Alignement des réplicats du bootstrap de l'EM (cas des prix), 2026-11-07, recalcul le 2026-11-09
@@ -634,3 +635,21 @@ mention.
 - **Source** : `mémoiremkoooo.pdf` (188 pages), fourni par l'étudiant.
 - **Choix de l'étudiant** : 1 remerciements (Dieu, directeur de l'ENSPD, jury, GISDIA, amis) ; 2 avant-propos présentant les applications ; 3b captures faites par Claude ; 4 bibliographie avant les annexes ; 5b phrase réécrite plutôt que DOI Zenodo ; 6 dédicace inchangée.
 - **Appliqué** : voir `CHANGEMENTS_MEMOIRE.md`. 152 pages au total. Remplace, pour l'ordre de fin de document, ce que D-21 avait retenu (annexes avant la bibliographie). Paquets installés pour les captures : SQLAlchemy, selenium (non utilisé), websocket-client. Sauvegarde : `sauvegardes/20261215-003126_avant_comparaison_ami/`.
+
+## D-28 Mémoire ramené à 100 pages au total (2026-12-19)
+
+- **Demande** : « notre mémoire ne doit pas dépasser 100 pages » ; règle comprise comme « tout le document » (choix de l'étudiant, malgré le conseil de vérifier auprès de l'encadreur, le mémoire de référence comptant 188 pages) ; plan A, B, C, D validé (« oui fait tout pour arriver à 100 »), avec réduction de la bibliographie et retrait des figures et tableaux inutiles autorisés.
+- **Mise en page** : interligne 1,5 → 1,15 ; marges 3/2,5/2,5/2,5 cm → 2,5/2/2,2/2,2 cm ; police 12 pt gardée ; figures et tableaux placés librement (`htbp` au lieu de `H`) ; grandes figures réduites d'environ 15 % ; table des matières aux sections, interligne simple, liste des tableaux à la suite de la table des figures ; bibliographie en petit corps ; titres de partie en bandeau en tête du premier chapitre au lieu d'une page entière.
+- **Annexes** : B (environnement) et C (registre) deviennent des sections de A ; D devient B, E devient C (renvois du texte mis à jour) ; extraits de code commentés et registre détaillé des décisions archivés dans `memoire/annexes_archivees.tex` ; figures des décisions (scénarios, prix), qui redisaient les tableaux de décision, retirées ; captures réduites à deux (Alerte, Bulletin).
+- **Corps** : six figures exploratoires redondantes avec leur tableau retirées (BIC/AIC, poids, α₀, initialisation, covariance, Iris) ; tableaux retirés : exemples de modèles latents, variantes de l'EM, statut de la preuve par domaine, paramètres du protocole (qui portait par erreur « graine 42 »), K = 3 et aberrations (exploratoires, chiffres gardés dans le texte) ; dérivations détaillées (étape M, champ moyen, Fisher, garanties non asymptotiques, Neal et Hinton) ramenées au résultat, texte complet archivé ; revue des domaines et variantes non testés resserrée ; avantages et inconvénients gardés point par point, rédaction resserrée ; écarts au protocole (1) à (8) tous gardés, (5) à (7) resserrés.
+- **Corrections trouvées** : plan de l'introduction (« quatre chapitres » → cinq) ; renvoi « éq. 1.10 » du tableau de validation (densité du mélange = éq. 1.9, aussi corrigé dans `emvb/etape_validation.py`) ; section 3.11 qui disait les extraits de code reproduits en annexe. Équations du chapitre 1 renumérotées de 1.1 à 1.26 sans trou, chapitre 3 de 3.1 à 3.4.
+- **Aucun chiffre ni résultat modifié, aucun calcul relancé.** Sauvegarde : `sauvegardes/20261219-110404_avant_reduction_100p/`.
+
+## D-29 Présentation de soutenance reconstruite pour le jury (2026-12-19)
+
+- **Demande** : reconstruction complète du PowerPoint de soutenance (mission détaillée de l'étudiant) ; plan de 40 diapositives proposé puis validé (« garde le titre / le plan est bon »).
+- **Décision** : titre exact du mémoire gardé ; 43 diapositives (exposé, 5 de réserve : 11, 21, 33, 36, 37 ; 2 de bibliographie ; remerciements) ; équations du cadre général séparées de celles du modèle implémenté ; VB jamais présenté comme supérieur ; phrase de conclusion de la mission reprise telle quelle. Notes structurées sur chaque diapositive : objectif, ce que je dis au jury, formules et symboles, explication simple, questions du jury et réponses, renvoi au mémoire (numérotation de `main.aux`).
+- **Références hors bibliographie du mémoire** : 12, toutes vérifiées (auteurs, année, titre, revue, pages), marquées d'un astérisque et en bleu.
+- **Fichiers** : `presentation/source/equations_jury.py` (49 équations en PNG dans `visuels_jury/`), `jury_outils.js`, `jury_p1.js`, `jury_p2.js`, `jury_p3.js`, `jury.js` ; sortie `presentation/Soutenance_jury_Icare.pptx`. Reconstruction : `python equations_jury.py` puis `node jury.js` dans `presentation/source`.
+- **Points relevés dans le mémoire, corrigés avec l'accord de l'étudiant (« oui corrige »)** : (a) légende de `figures_tikz/elbo_decomposition.tex` « équation 1.14 » au lieu de 1.12 ; (b) équation de l'ICL étiquetée « 3.5b » ; (c) figure 4.3 : la courbe de log-vraisemblance de l'EM baisse (≈ −933,6 → −937) puis remonte, contraire à la légende « les deux courbes sont croissantes » ; figure retirée de la présentation. Code vérifié (`emvb/figures.py`, `convergence`, et `etape_illustrations.py`) : la courbe vient de `em_classique` avec la régularisation par défaut du registre ; le texte de la section 4.2.6 l'expliquait déjà ; seule la légende est corrigée, figure non recalculée. Mémoire recompilé : 100 pages, sans erreur.
+- **Aucun chiffre nouveau, aucun calcul relancé.**

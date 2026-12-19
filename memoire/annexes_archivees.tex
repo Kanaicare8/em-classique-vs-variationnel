@@ -189,3 +189,270 @@ L'algorithme converge en 5 à 15 itérations selon l'initialisation (critère $|
 \tableauGenere{t1_5}
 Ce résultat illustre de façon particulièrement nette le mécanisme théorique décrit à la section~\ref{sec:elagage}. Les deux premières composantes se partagent presque également la masse de probabilité (poids 0,482 chacune), avec des moyennes de 7,724 et 1,126 qui coïncident, à $10^{-3}$ près, avec les moyennes empiriques des deux groupes et avec la solution de l'EM classique de la section~\ref{sec:application_au_melange_gaussien_exemple} (7,725 et 1,125). La troisième composante, en revanche, voit son paramètre $\alpha _{k}$ rester exactement égal à sa valeur initiale $\alpha _{0}$ = 1/3 = 0,333, signe que $N_{k}$ = $\alpha _{k}$ - $\alpha _{0}$ = 0 : aucune observation, même partiellement, ne lui a été attribuée au cours de la convergence. Cette composante est donc entièrement inactive, et le modèle retient effectivement $K_{\text{effectif}}$ = 2 composantes actives, exactement le nombre réel de groupes : un résultat que l'EM classique, avec K fixé à l'avance, ne peut pas produire de lui-même : il faudrait, pour l'EM classique, comparer explicitement les solutions à K = 2 et K = 3 au moyen d'un critère externe tel que le BIC, alors que l'EM variationnel effectue cette sélection de façon endogène, en une seule exécution.
 
+
+
+% ======================================================================
+% Archivés le 2026-12-19 (décision D-28, mémoire ramené à 100 pages)
+% ======================================================================
+
+\section{Extraits commentés}
+Les trois extraits suivants sont copiés sans modification du code exécuté. Ils montrent la traduction directe des équations en calcul tensoriel : toutes les relances (dimension \texttt{B}) sont traitées en un seul lot, et les responsabilités sont normalisées en log-espace (équation~\ref{eq:1_18}).
+
+\textbf{Étape E de l'EM classique} (\texttt{algorithmes.py}, équation~\ref{eq:1_15}).
+\begin{lstlisting}[language=Python]
+def _etape_e_lot(dp: "_Prep", pi: Tensor, mu: Tensor, cov: Tensor):
+    """Étape E (1.15) en log-espace pour toutes les relances : (r (B,N,K), log p(x_n | theta) (B,N), ok (B,))."""
+    B, K, D = mu.shape
+    N = dp.N
+    r = dp.X.new_empty(B, N, K)
+    ln = dp.X.new_empty(B, N)
+    ok = torch.empty(B, dtype=torch.bool)
+    for sl in _tranches(B, K, N):
+        lp, ok[sl] = _log_gauss_lot(dp, mu[sl], cov[sl])
+        log_r = (torch.log(pi[sl] + 1e-300)[:, :, None] + lp).transpose(1, 2)    # (b,N,K)
+        ln[sl] = torch.logsumexp(log_r, dim=2)
+        r[sl] = torch.exp(log_r - ln[sl][..., None])
+    return r, ln, ok
+\end{lstlisting}
+
+\textbf{Étape E de l'EM variationnel} (\texttt{algorithmes.py}, équations~\ref{eq:1_27} et \ref{eq:1_30}). Le terme $\mathbb{E}[\log \pi_k] = \psi(\alpha_k) - \psi(\sum_j \alpha_j)$ porte le mécanisme d'élagage de la section~\ref{sec:elagage}.
+\begin{lstlisting}[language=Python]
+def _etape_e_var_lot(dp, P):
+    """Étape E variationnelle, équation (1.27), avec la forme quadratique (1.30), en lot : (r (B,N,K), log_norm (B,N))."""
+    N, D = dp.N, dp.D
+    B, K = P["alpha"].shape
+    Elogpi = torch.special.digamma(P["alpha"]) - torch.special.digamma(P["alpha"].sum(-1, keepdim=True))
+    Elogdet, Elam = _attendus_lot(P, D)
+    r = dp.X.new_empty(B, N, K)
+    ln = dp.X.new_empty(B, N)
+    for sl in _tranches(B, K, N):
+        quad = D / P["beta"][sl][..., None] + _forme_quadratique(dp, Elam[sl], P["m"][sl])
+        log_rho = (Elogpi[sl][..., None] + 0.5 * Elogdet[sl][..., None] - 0.5 * D * LOG2PI - 0.5 * quad).transpose(1, 2)
+        ln[sl] = torch.logsumexp(log_rho, dim=2)
+        r[sl] = torch.exp(log_rho - ln[sl][..., None])
+    return r, ln
+\end{lstlisting}
+
+\textbf{Variable du cas pratique} (\texttt{donnees.py}, écart causal du log-prix à son niveau des douze mois précédents, section~\ref{sec:prix_methodo}).
+\begin{lstlisting}[language=Python]
+def ecart(m, c, t):
+    s = serie.get((m, c), {})
+    if t not in s:
+        return None
+    passe = [s[u] for u in range(t - fenetre, t) if u in s]
+    return s[t] - sum(passe) / len(passe) if len(passe) >= releves_min else None
+\end{lstlisting}
+Seuls les relevés antérieurs au mois $t$ entrent dans le niveau de référence ; un test unitaire recalcule une observation à la main pour le vérifier.
+
+
+\section{Décisions du cas pratique}
+Le tableau~\ref{tab:registre_decisions_prix} donne, pour chaque décision du cas pratique, ce qui est retenu, les alternatives écartées, la raison du choix et ce qui le vérifie ; « posé » signifie fixé par le protocole sans être mis à l'épreuve.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\caption{Registre des décisions du cas pratique : retenu, alternatives, raison, vérification}\label{tab:registre_decisions_prix}\\
+\toprule
+\textbf{Décision} & \textbf{Retenu} & \textbf{Alternatives écartées} & \textbf{Raison} & \textbf{Vérification} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Décision} & \textbf{Retenu} & \textbf{Alternatives écartées} & \textbf{Raison} & \textbf{Vérification} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Source & base de prix du PAM (HDX) & relevés de terrain, autres bases & publique, mensuelle, licence ouverte, 83 marchés & posé \\
+Panier & maïs blanc, riz importé, niébé & autres denrées de la base & couverture des séries ; céréale locale, céréale importée, légumineuse & posé, non testé \\
+Prix & détail, XAF/kg & gros, autres unités & prix payé par les ménages, unité commune & posé \\
+Variable & écart du log-prix au niveau des 12 mois précédents & écart à une tendance saisonnière (ALPS), variation mensuelle & causale, retire l'inflation et la saisonnalité moyenne, tolère les mois manquants & posé, non testé \\
+Fenêtre & 12 mois & 6 ou 24 mois & une année agricole complète & posé, non testé \\
+Relevés minimum & 3 & de 1 à 6 & couverture des séries & posé, non testé \\
+Nettoyage & pics isolés d'un facteur 3 & aucun, facteur 2 ou 4 & virgule décalée ; plus forte hausse mensuelle citée : 24 \% & posé après inspection (écart au protocole 3) ; 21 relevés listés dans le dépôt du mémoire (annexe A) \\
+Observation retenue & les trois écarts définis & imputation d'un écart manquant & aucune hypothèse sur les données manquantes & posé \\
+Échelle & standardisation par l'apprentissage & données brutes & les deux algorithmes sont sensibles à l'échelle & posé ; effet illustré sur Iris (section~\ref{sec:res_iris}) \\
+Coupure & décembre 2023 & autres dates, fenêtre glissante & moitié des observations, test postérieur à tout l'apprentissage & posé ; limite (4) \\
+Covariance & pleine & diagonale, liée, sphérique & dimension 3 & sensibilité au type de covariance, synthétique (section~\ref{sec:res_covariance}) \\
+$K_{\max}$ & 8 & 6, 10 & double des quatre phases d'alerte & posé \\
+Seuil d'activité & 1 \% de $N$ & 0,5 \%, 5 \%, $N_k \geq 1$ & plan de recherche & S10 (synthétique, descriptif) \\
+Régime de tension & composante active aux écarts moyens les plus élevés & étiquetage par les bulletins, maïs seul & pas de vérité terrain & confrontation qualitative aux épisodes datés (figure~\ref{fig:prix_carte_alerte}) \\
+Seuil d'alerte & 0,5 & seuil tiré des coûts des erreurs & règle de Bayes à coûts égaux & posé, non testé \\
+Intervalle & VB : tirages de $q$ ; EM : bootstrap à démarrage chaud & bootstrap paramétrique, approximation de Laplace & même niveau (90 \%) pour les deux bras & couverture mesurée (HP6) \\
+Comparaison de prévision & Diebold-Mariano sur la série mensuelle & test par observation & chocs communs au mois & protocole \\
+\end{longtable}
+}
+
+
+
+% ---- Chapitre 1, passages archivés le 2026-12-19 (D-28) ----
+
+\subsubsection{d) Dérivation complète des mises à jour de l'étape M}\label{sec:d_derivation_complete_des_mises}
+Cette section détaille la dérivation des formules de mise à jour de l'étape M annoncées ci-dessus, à partir de l'expression explicite de la fonction Q pour le modèle de mélange gaussien. En développant la log-vraisemblance complète pour le GMM, on obtient :
+
+\begin{equation}
+\begin{adjustbox}{max width=0.92\linewidth}$\displaystyle Q(\theta | \theta ^{t}) = \sum_{i} \sum_{k} r_{ik} [\log \pi _{k} + \log \mathcal{N}(x_{i} | \mu _{k}{,} \Sigma _{k})]$\end{adjustbox}
+\tag{1.17}
+\label{eq:1_17}
+\end{equation}
+\textbf{Mise à jour de $\pi _{k}$. }Le terme de Q qui dépend de $\pi $ s'écrit $\sum_{i}$ $\sum_{k}$ $r_{ik}$ log $\pi _{k}$, sous la contrainte $\sum_{k}$ $\pi _{k}$ = 1. On introduit le lagrangien \emph{L($\pi $, $\lambda $) = $\sum_{i}$ $\sum_{k}$ $r_{ik}$ log $\pi _{k}$ + $\lambda $(1 - $\sum_{k}$ $\pi _{k}$)}. En annulant la dérivée partielle par rapport à $\pi _{k}$, on obtient $\partial L$/$\partial \pi _{k}$ = $\sum_{i}$ $r_{ik}$ / $\pi _{k}$ - $\lambda $ = 0, soit $\pi _{k}$ = $N_{k}$/$\lambda $, où $N_{k}$ = $\sum_{i}$ $r_{ik}$. En sommant cette relation sur k et en utilisant la contrainte $\sum_{k}$ $\pi _{k}$ = 1, il vient $\sum_{k}$ $N_{k}$/$\lambda $ = 1, soit $\lambda $ = $\sum_{k}$ $N_{k}$ = N (le nombre total d'observations, puisque $\sum_{k}$ $r_{ik}$ = 1 pour chaque i). On en déduit immédiatement $\pi _{k}$ = $N_{k}$/N, ce qui établit la première formule de mise à jour.
+
+\textbf{Mise à jour de $\mu _{k}$. }Le terme de Q qui dépend de $\mu _{k}$ s'écrit, à une constante additive près, \emph{-$\tfrac{1}{2}$ $\sum_{i}$ $r_{ik}$ ($x_{i}$-$\mu _{k}$)$^{T}$ $\Sigma _{k}^{-1}$ ($x_{i}$-$\mu _{k}$)}. En annulant le gradient par rapport à $\mu _{k}$, on obtient $\partial Q$/$\partial \mu _{k}$ = $\sum_{i}$ $r_{ik}$ $\Sigma _{k}^{-1}$ ($x_{i}$-$\mu _{k}$) = 0. Comme $\Sigma _{k}^{-1}$ est inversible, cette égalité équivaut à $\sum_{i}$ $r_{ik}$ ($x_{i}$-$\mu _{k}$) = 0, c'est-à-dire $\sum_{i}$ $r_{ik}$ $x_{i}$ = $\mu _{k}$ $\sum_{i}$ $r_{ik}$ = $\mu _{k}$ $N_{k}$, d'où l'on tire directement $\mu _{k}$ = (1/$N_{k}$) $\sum_{i}$ $r_{ik}$ $x_{i}$, ce qui établit la deuxième formule de mise à jour : la nouvelle moyenne est la moyenne empirique pondérée par les responsabilités.
+
+\textbf{Mise à jour de $\Sigma _{k}$. }En substituant la nouvelle valeur de $\mu _{k}$ et en différentiant Q par rapport à $\Sigma _{k}^{-1}$ (il est d'usage, pour cette dérivation, de différentier par rapport à la matrice de précision plutôt qu'à la covariance elle-même, ce qui simplifie les calculs matriciels), on utilise les deux identités classiques du calcul matriciel $\partial $/$\partial A$ log|A| = ($A^{T}$)$^{-1}$ et $\partial $/$\partial A$ ($x^{T}Ax$) = $xx^{T}$. On obtient alors $\partial Q$/$\partial \Sigma _{k}^{-1}$ = $\tfrac{1}{2}$ $\sum_{i}$ $r_{ik}$ [$\Sigma _{k}$ - ($x_{i}$-$\mu _{k}$)($x_{i}$-$\mu _{k}$)$^{T}$] = 0, ce qui conduit à $\Sigma _{k}$ $\sum_{i}$ $r_{ik}$ = $\sum_{i}$ $r_{ik}$ ($x_{i}$-$\mu _{k}$)($x_{i}$-$\mu _{k}$)$^{T}$, soit finalement $\Sigma _{k}$ = (1/$N_{k}$) $\sum_{i}$ $r_{ik}$ ($x_{i}$-$\mu _{k}$)($x_{i}$-$\mu _{k}$)$^{T}$, ce qui établit la troisième et dernière formule de mise à jour.
+
+Cette dérivation complète met en évidence un point important : chacune des trois mises à jour de l'étape M résulte d'une simple annulation de gradient sur une fonction Q qui, conditionnellement aux responsabilités $r_{ik}$ fixées à l'étape E, est concave séparément en $\pi$ (à contrainte de somme fixée), en $\mu$ et en la matrice de \emph{précision} $\Lambda = \Sigma^{-1}$ (et non en $\Sigma$ elle-même). C'est précisément cette séparabilité qui rend l'étape M analytiquement soluble pour le GMM, alors que la log-vraisemblance incomplète $\ell $($\theta $), elle, ne l'est pas.
+
+
+\subsubsection{c) Erreurs standard et information de Fisher}\label{sec:c_erreurs_standard_et_information}
+L'EM ne fournit pas directement d'incertitude ; des intervalles de confiance asymptotiques s'obtiennent a posteriori par l'information de Fisher observée à $\hat{\theta }$, calculée par la formule de Louis~\cite{louis1982}, $I_{\text{obs}}(\hat{\theta }) = I_{\text{comp}}(\hat{\theta }) - I_{\text{man}}(\hat{\theta })$, où $I_{\text{comp}}$ et $I_{\text{man}}$ sont les informations complète et manquante de la section précédente. Cette formule est rarement utilisée en pratique, faute de simplicité ; le bootstrap (utilisé à la section \ref{sec:res_prix}), l'EM stochastique et l'EM supplémenté de Meng et Rubin~\cite{meng1991} en sont les alternatives. L'EM variationnel ne « lève » pas cette limite, car les deux approches ne répondent pas à la même question : un intervalle de confiance décrit la variabilité de l'estimateur sur des échantillons répétés, un intervalle de crédibilité la loi de $\theta$ sachant les données sous un prior donné, et celui du champ moyen n'est qu'approché (section~\ref{sec:kl_inverse}).
+
+\subsubsection{d) Garanties non asymptotiques sous mauvaise spécification}\label{sec:d_garanties_non_asymptotiques_sous}
+Les résultats précédents~\cite{dempster1977,wu1983} sont asymptotiques en nombre d'itérations et supposent le modèle bien spécifié. Des travaux récents bornent, à $n$ observations et en dimension $d$, la distance entre les itérés de l'EM et le paramètre visé, en passant de l'EM \emph{de population} (calculé sous la vraie loi) à l'EM \emph{empirique}, selon le cadre de Balakrishnan, Wainwright et Yu~\cite{balakrishnan2017} (cité d'après Dwivedi et al.~\cite{dwivedi2020}). Deux situations intéressent ce travail, dont l'EM-$K_{\max}$ ajuste trop de composantes et dont les données réelles ne sont pas des mélanges gaussiens exacts.
+
+\textbf{Sur-spécification~\cite{dwivedi2020}.} Des données $\mathcal{N}(0, \sigma^2 I_d)$ sont ajustées par le mélange symétrique $\pi\,\mathcal{N}(\theta, \sigma^2 I_d) + (1-\pi)\,\mathcal{N}(-\theta, \sigma^2 I_d)$, à $\pi$ et $\sigma^2$ connus, où $\theta^* = 0$ est le vrai paramètre. Dans le cas \emph{déséquilibré} ($\pi \neq 1/2$, théorème 1), l'EM empirique atteint en $O(\log(n/d))$ itérations une boule de rayon $O((d/n)^{1/2})$ autour de $\theta^*$, le taux paramétrique usuel. Dans le cas \emph{équilibré} ($\pi = 1/2$, théorèmes 2 et 3), la convergence devient « exponentiellement plus lente » : il faut $O((n/d)^{1/2})$ itérations pour atteindre une boule de rayon de l'ordre de $(d/n)^{1/4}$, le taux de Chen~\cite{chen1995} pour le maximum de vraisemblance des mélanges sur-spécifiés ; les auteurs relient cette lenteur, de façon heuristique, à la singularité de l'information de Fisher en $\theta^*$. Ces théorèmes portent sur un modèle très contraint, et la persistance du taux lent pour des mélanges généraux n'est étayée que numériquement : ils ne prouvent rien sur l'EM-$K_{\max}$ à covariances libres, mais indiquent qu'un grand nombre d'itérations et une estimation imprécise des composantes superflues y sont attendus, sans défaillance de l'implémentation. Aucune expérience de ce travail ne mesure la pente de l'erreur en fonction de $n$.
+
+\textbf{Sous-spécification et projection de Kullback-Leibler~\cite{dwivedi2018}.} Lorsque le modèle ajusté ne contient pas la vraie loi $P$, la cible de l'EM est la projection $\theta^\dagger = \arg\min_{\theta} \mathrm{KL}(P \,\Vert\, P_\theta)$, où $P_\theta$ est la loi du modèle de paramètre $\theta$. Pour deux classes univariées à variance connue, les auteurs caractérisent le biais $|\theta^\dagger - \theta^*|$ et montrent que l'EM empirique atteint une boule de rayon $O(n^{-1/2})$ autour de $\theta^\dagger$. Sur des données à queues épaisses (S4) ou réelles, les paramètres de l'EM approchent donc la meilleure approximation gaussienne au sens de la divergence KL, non des « groupes vrais » ; le VB optimise une autre fonction objectif, et ces résultats ne s'y transposent pas sans démonstration.
+
+
+\subsubsection{c) L'ELBO comme objectif d'apprentissage}\label{sec:c_l_elbo_comme_objectif}
+L'ELBO peut être décomposé de deux manières complémentaires, chacune offrant une interprétation différente. La première décomposition montre l'ELBO comme la différence entre la vraisemblance attendue et la complexité du modèle :
+
+\begin{equation}
+\begin{adjustbox}{max width=0.92\linewidth}$\displaystyle \mathrm{ELBO}(q) = \mathbb{E}_{q}[\log p(X | Z{,} \theta )] - \mathrm{KL}[q(\theta {,} Z) \Vert p(\theta {,} Z)]$\end{adjustbox}
+\tag{1.22}
+\label{eq:1_22}
+\end{equation}
+Le premier terme, la log-vraisemblance attendue sous q, mesure la qualité de l'ajustement aux données ; le second terme, la divergence KL entre la distribution variationnelle et le prior joint, pénalise les distributions q qui s'écartent trop du prior, réalisant ainsi une forme de régularisation bayésienne automatique. La maximisation de l'ELBO réalise donc un compromis naturel entre ajustement aux données et fidélité au prior.
+
+La seconde décomposition, déjà introduite à la section~\ref{sec:kl_et_elbo_la_decomposition}, montre l'ELBO comme une borne inférieure de la log-évidence : log p(X) = ELBO(q) + KL[q($\theta $, Z) $\Vert $ p($\theta $, Z | X)] $\geq $ ELBO(q). Cette décomposition éclaire l'usage de l'ELBO en sélection de modèle bayésien, mais en borne aussi la portée : l'ELBO n'est qu'une borne inférieure de la log-évidence, et l'écart $\mathrm{KL}$ qui les sépare dépend du modèle et de la famille variationnelle. Un ELBO plus élevé à la convergence ne garantit donc pas une évidence plus grande ; comparer deux modèles par leur ELBO revient à comparer deux bornes, ce qui n'est justifié que si leurs écarts $\mathrm{KL}$ sont du même ordre (point repris dans la discussion des limites du VB).
+
+
+\subsubsection{c) Dérivation détaillée pour le mélange gaussien bayésien}\label{sec:c_derivation_detaillee_pour_le}
+Cette section applique explicitement la formule générale du champ moyen variationnel, énoncée ci-dessus, au cas particulier du mélange gaussien bayésien, afin de montrer comment les formes de Dirichlet et de Normal-Wishart, utilisées dans l'algorithme de la section~\ref{sec:formulation_de_l_em_variationnel}.d, se déduisent directement de cette formule générale plutôt que d'être postulées arbitrairement.
+
+\textbf{Facteur q($\pi $). }En isolant, dans le logarithme de la distribution jointe complète log p(X, Z, $\pi $, $\mu $, $\Lambda $), les seuls termes qui dépendent de $\pi $, on obtient log p(Z | $\pi $) + log p($\pi $) = $\sum_{i}$ $\sum_{k}$ $z_{ik}$ log $\pi _{k}$ + $\Sigma _{k}$ ($\alpha _{0}$-1) log $\pi _{k}$ + constante, où $z_{ik}$ désigne l'indicatrice $z_{i}$ = k. En appliquant la formule du champ moyen, on prend l'espérance de cette expression par rapport à q(Z), ce qui revient à remplacer $z_{ik}$ par son espérance $r_{ik}$ = $\mathbb{E}_q[z_{ik}]$ :
+
+\begin{equation}
+\begin{adjustbox}{max width=0.92\linewidth}$\displaystyle \log q^{*}(\pi ) = \sum_{k} (\alpha _{0} - 1 + N_{k}) \log \pi _{k} + \text{constante}{,}\ \text{où}\ N_{k} = \sum_{i} r_{ik}$\end{adjustbox}
+\tag{1.25}
+\label{eq:1_25}
+\end{equation}
+Cette expression est, à une constante de normalisation près, exactement le logarithme de la densité d'une distribution de Dirichlet de paramètres $\alpha _{k}$ = $\alpha _{0}$ + $N_{k}$. On retrouve ainsi directement, par simple application de la formule générale, la mise à jour $\alpha _{k}$ = $\alpha _{0}$ + $N_{k}$ utilisée à la section~\ref{sec:formulation_de_l_em_variationnel}.d, sans qu'il soit nécessaire de la postuler : elle découle mécaniquement de la conjugaison entre le prior de Dirichlet et la vraisemblance catégorielle.
+
+\textbf{Facteur q($\mu _{k}$, $\Lambda _{k}$). }De façon similaire, en isolant les termes qui dépendent de ($\mu _{k}$, $\Lambda _{k}$) dans log p(X, Z, $\pi $, $\mu $, $\Lambda $), on obtient une contribution de la vraisemblance gaussienne, $\sum_{i}$ $r_{ik}$ log $\mathcal{N}$($x_{i}$ | $\mu _{k}$, $\Lambda _{k}^{-1}$), à laquelle s'ajoute le logarithme du prior Normal-Wishart log p($\mu _{k}$, $\Lambda _{k}$). Cette somme, une fois réorganisée en complétant le carré sur $\mu _{k}$ (une manipulation algébrique standard pour les formes quadratiques gaussiennes), se réécrit comme le logarithme d'une densité Normal-Wishart de paramètres mis à jour :
+
+\begin{equation}
+\begin{adjustbox}{max width=0.92\linewidth}$\displaystyle \beta _{k} = \beta _{0} + N_{k}{,} m_{k} = (\beta _{0}m_{0} + N_{k}\bar{x}_{k})/\beta _{k}{,} \nu _{k} = \nu _{0} + N_{k}{,} W_{k}^{-1} = W_{0}^{-1} + N_{k}S_{k} + [\beta _{0}N_{k}/(\beta _{0}+N_{k})](\bar{x}_{k}-m_{0})(\bar{x}_{k}-m_{0})^{T}$\end{adjustbox}
+\tag{1.26}
+\label{eq:1_26}
+\end{equation}
+où $\bar{x}$$_{k}$ et $S_{k}$ désignent respectivement la moyenne et la covariance empiriques pondérées par les responsabilités, telles que définies à la section~\ref{sec:formulation_de_l_em_variationnel}.d. Le terme $\beta _{k}$ s'interprète comme une « taille d'échantillon effective augmentée » (la taille d'échantillon effective $N_{k}$ à laquelle s'ajoute la pseudo-taille d'échantillon $\beta _{0}$ du prior), tandis que le dernier terme correctif dans la mise à jour de $W_{k}^{-1}$ traduit l'incertitude supplémentaire due à l'écart entre la moyenne empirique du cluster $\bar{x}$$_{k}$ et la moyenne a priori $m_{0}$ : plus cet écart est grand par rapport à la confiance relative accordée au prior (mesurée par le rapport $\beta _{0}N_{k}$/($\beta _{0}$+$N_{k}$)), plus l'inverse $W_{k}^{-1}$ de la matrice d'échelle de la loi de Wishart augmente. La précision attendue $\mathbb{E}[\Lambda_k] = \nu_k W_k$ diminue alors, ce qui élargit la covariance attendue de la composante et, par $\mu_k \mid \Lambda_k \sim \mathcal{N}(m_k, (\beta_k \Lambda_k)^{-1})$, la distribution a posteriori sur $\mu _{k}$.
+
+Cette dérivation confirme, de façon rigoureuse, que les formules de mise à jour utilisées à la section~\ref{sec:formulation_de_l_em_variationnel}.d ne sont pas de simples analogues heuristiques de l'étape M classique : elles sont la conséquence mathématique directe et nécessaire de l'application de la formule générale du champ moyen variationnel au choix spécifique de priors conjugués effectué à la section~\ref{sec:le_theoreme_de_bayes_et}. Ce même schéma de dérivation (isoler les termes pertinents dans la log-distribution jointe, prendre leur espérance sous les autres facteurs, puis reconnaître la forme conjuguée résultante) se généralise sans difficulté conceptuelle à tout modèle à variables latentes construit à partir de distributions conjuguées, ce qui explique la popularité de l'hypothèse du champ moyen dans la pratique de l'inférence variationnelle.
+
+
+
+% ---- Section 3.4.1, version longue archivée le 2026-12-19 (D-28) ----
+
+\subsection{De l'énergie libre de Neal et Hinton au cas limite de Dirac}\label{sec:de_l_energie_libre_de}
+Cette section détaille la dérivation de la correspondance énoncée ci-dessus, qui permet de replacer l'EM classique comme un cas particulier, plutôt qu'une alternative, de l'EM variationnel. Reprenons la définition de l'ELBO donnée à la section~\ref{sec:l_inegalite_de_jensen_et}, en distinguant explicitement les variables latentes Z des paramètres $\theta $ dans la distribution variationnelle jointe q(Z, $\theta $) = q(Z) q($\theta $) :
+
+\begin{equation}
+\begin{adjustbox}{max width=0.92\linewidth}$\displaystyle \mathrm{ELBO}(q(Z){,} q(\theta )) = \mathbb{E}_{q(Z)q(\theta )}[\log p(X{,} Z | \theta )] + \mathbb{E}_{q(\theta )}[\log p(\theta )] - \mathbb{E}_{q(Z)}[\log q(Z)] - \mathbb{E}_{q(\theta )}[\log q(\theta )]$\end{adjustbox}
+\tag{3.1}
+\label{eq:2_1}
+\end{equation}
+Choisissons à présent, pour la distribution variationnelle sur les paramètres, une masse de Dirac centrée en un point $\hat{\theta }$ : q($\theta $) = $\delta $($\theta $ - $\hat{\theta }$). Par définition de la mesure de Dirac, l'espérance sous q($\theta $) de toute fonction f($\theta $) se réduit simplement à l'évaluation de f au point $\hat{\theta }$, c'est-à-dire $\mathbb{E}_{q(\theta)}[f(\theta)]$ = f($\hat{\theta }$). En appliquant cette propriété à chacun des quatre termes de l'ELBO ci-dessus :
+
+\begin{equation}
+\begin{adjustbox}{max width=0.92\linewidth}$\displaystyle \mathrm{ELBO}(q(Z){,} \delta _{\hat{\theta }}) = \mathbb{E}_{q(Z)}[\log p(X{,} Z | \hat{\theta })] + \log p(\hat{\theta }) - \mathbb{E}_{q(Z)}[\log q(Z)] - \log \delta (0)$\end{adjustbox}
+\tag{3.2}
+\label{eq:2_2}
+\end{equation}
+Les deux derniers termes appellent une précaution : la masse de Dirac n'est pas une densité, et $\log\delta(0)$ n'a pas de sens. Il faut passer à la limite d'une famille de lois. Posons $q_\varepsilon(\theta) = \mathcal{N}(\hat\theta, \varepsilon I_d)$ et faisons tendre $\varepsilon \to 0$. Par continuité de $\log p(X, Z \mid \theta)$ et de $\log p(\theta)$, les deux espérances convergent vers leurs valeurs en $\hat\theta$. Le terme d'entropie vaut $-\mathbb{E}_{q_\varepsilon}[\log q_\varepsilon] = \tfrac{d}{2}\log(2\pi e\,\varepsilon)$ : il diverge quand $\varepsilon \to 0$, mais il ne dépend ni de $q(Z)$ ni de $\hat\theta$. L'ELBO s'écrit donc
+\begin{equation*}
+\mathrm{ELBO}(q(Z), q_\varepsilon) = \underbrace{\mathbb{E}_{q(Z)}[\log p(X, Z \mid \hat\theta)] - \mathbb{E}_{q(Z)}[\log q(Z)]}_{\mathrm{ELBO}(q(Z),\,\hat\theta)} + \log p(\hat\theta) + \tfrac{d}{2}\log(2\pi e\,\varepsilon) + o(1),
+\end{equation*}
+et la constante divergente n'affecte pas la localisation de l'optimum en $(q(Z), \hat\theta)$. Reste le terme $\log p(\hat\theta)$ : avec un prior plat (impropre), il est constant et l'on obtient l'EM du maximum de vraisemblance ; \emph{sans} prior plat, on maximise l'ELBO plus $\log p(\hat\theta)$ et l'on obtient le MAP-EM (section~\ref{sec:le_map_em_isoler_l}), non le MLE-EM. L'équation~\eqref{eq:2_3} est donc exacte pour un prior plat et à $\log p(\hat\theta)$ près sinon. Ce passage à la limite est un raisonnement élémentaire, donné à des fins pédagogiques et non comme une contribution originale : la décomposition sur laquelle il repose, $L(\theta) = F(\tilde P, \theta) + \mathrm{KL}(\tilde P \,\Vert\, P_\theta)$ avec EM comme montée par coordonnées, est celle de Neal et Hinton~\cite[éq.~3, lemmes 1 et 2]{neal1998} et de Bishop~\cite[section~9.4]{bishop2006} ; l'extension à une loi sur $\theta$ est celle de l'EM variationnel (section~\ref{sec:em_variationnel}).
+
+\begin{equation}
+\begin{adjustbox}{max width=0.92\linewidth}$\displaystyle \mathrm{ELBO}(q(Z){,} \delta _{\hat{\theta }}) \approx \mathbb{E}_{q(Z)}[\log p(X{,} Z | \hat{\theta })] - \mathbb{E}_{q(Z)}[\log q(Z)] = \mathrm{ELBO}(q(Z){,} \hat{\theta })$\end{adjustbox}
+\tag{3.3}
+\label{eq:2_3}
+\end{equation}
+Cette dernière expression est exactement l'ELBO à paramètres fixés $\hat{\theta }$, telle que définie à la section~\ref{sec:l_inegalite_de_jensen_et} pour l'EM classique. Sa maximisation par rapport à q(Z) donne, comme établi à la section~\ref{sec:l_inegalite_de_jensen_et}, $q^{*}(Z)$ = p(Z | X, $\hat{\theta }$), soit exactement l'étape E de l'EM classique (section~\ref{sec:formulation_mathematique_complete}.b), et sa maximisation par rapport à $\hat{\theta }$, une fois q(Z) fixée à cette valeur optimale, correspond exactement à l'étape M de l'EM classique (section~\ref{sec:formulation_mathematique_complete}.c), puisque $\mathbb{E}_{q(Z)}[\log p(X,Z \mid \theta)]$ est alors précisément la fonction Q($\theta $|$\theta ^{t}$) définie à la section~\ref{sec:formulation_mathematique_complete}.c. L'EM classique apparaît ainsi comme le cas particulier de l'EM variationnel obtenu en restreignant la famille variationnelle sur les paramètres $\theta $ aux seules masses de Dirac, c'est-à-dire à la famille la moins expressive possible : une famille qui ne peut, par construction, représenter aucune incertitude sur $\theta $, ce qui explique directement l'absence de quantification de l'incertitude relevée comme limite de l'EM classique à la section~\ref{sec:inconvenients_et_limites_de_l}. Réciproquement, l'EM variationnel décrit à la section~\ref{sec:em_variationnel} s'obtient en remplaçant cette famille de Dirac par la famille, plus riche, des distributions factorisées sous l'hypothèse du champ moyen (section~\ref{sec:formulation_de_l_em_variationnel}.a) : les deux algorithmes se déduisent donc d'un seul et même principe variationnel, appliqué à deux familles variationnelles emboîtées, l'une (Dirac) étant un cas particulier dégénéré de l'autre (champ moyen).
+
+
+
+% ---- Sections 1.7.3, 2.3, 2.5.2, versions longues archivées le 2026-12-19 (D-28) ----
+
+\subsection{Variantes de l'EM classique}\label{sec:variantes_em}
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{0.14cm}
+\begin{tabular}{|p{3.54cm}|p{3.54cm}|p{3.54cm}|p{3.54cm}|}
+\hline
+\textbf{Variante} & \textbf{Modification} & \textbf{Avantage} & \textbf{Inconvénient} \\
+\hline
+EM standard & Aucune & Simple, convergence garantie & Lent sur grandes données \\
+\hline
+EM stochastique (SEM) & Étape E : tirage aléatoire & Évite certains optima locaux & Pas de monotonie \\
+\hline
+EM online & Mise à jour incrémentale & Scalable & Choix du taux d'apprentissage \\
+\hline
+EM généralisé (GEM) & Étape M approchée & Flexible & Convergence plus lente \\
+\hline
+EM accéléré (ECME) & Étape CM-E alternée & Convergence plus rapide & Complexité accrue \\
+\hline
+\end{tabular}
+\caption{Principales variantes de l'algorithme EM classique}
+\label{tab:1_3}
+\end{table}
+L'EM stochastique, proposé par Celeux et Diebolt~\cite{celeux1985}, modifie l'étape E en remplaçant le calcul des responsabilités par un tirage aléatoire : chaque observation est assignée à une seule composante selon la distribution définie par les responsabilités. Cette introduction de stochasticité permet d'éviter certains optima locaux, de calculer des estimations d'incertitude empiriques, et d'explorer plus largement l'espace des paramètres, au prix de la perte de la propriété de monotonie de la vraisemblance.
+
+Pour les grandes bases de données, l'EM standard, dit « batch », traite l'ensemble des données à chaque itération, ce qui peut se révéler prohibitif. L'EM online, proposé par Sato et Ishii~\cite{sato2000} puis par Cappé et Moulines~\cite{cappe2009}, met à jour les paramètres après chaque observation ou mini-lot, réduisant drastiquement le coût par itération, et converge dans les mêmes conditions que l'EM standard sous des conditions de type Robbins-Monro sur le taux d'apprentissage.
+
+L'EM généralisé remplace l'étape M exacte par une étape qui améliore, sans nécessairement maximiser, la fonction Q : on requiert seulement Q($\theta ^{t+1}$ | $\theta ^{t}$) $\geq $ Q($\theta ^{t}$ | $\theta ^{t}$), au lieu d'une maximisation exacte. La propriété de croissance monotone de la vraisemblance est préservée sous cette condition plus faible, ce qui rend le GEM utile lorsque l'étape M exacte est coûteuse ou n'admet pas de solution analytique.
+
+Enfin, l'application originale ayant motivé l'article de Dempster et al. était précisément le traitement des données manquantes. Lorsque certaines composantes de $x_{i}$ sont manquantes, on peut traiter les valeurs manquantes comme des variables latentes supplémentaires, et l'algorithme EM impute naturellement ces valeurs en calculant leur espérance conditionnelle à l'étape E. Cette approche est asymptotiquement plus efficace que l'imputation simple et produit des estimateurs consistants sous l'hypothèse MCAR ou MAR.
+
+L'extension de l'EM aux données séquentielles, l'algorithme de Baum-Welch pour les modèles de Markov cachés~\cite{baum1970}, sort du périmètre de ce mémoire, qui n'en fait aucune expérience.
+
+
+\subsection{Autres domaines (revue, non testés)}\label{sec:vision_et_bio_informatique_revue}\label{sec:systemes_de_recommandation_revue_de}
+Les domaines suivants ne font l'objet d'aucune expérience dans ce mémoire ; toute affirmation sans source y est marquée « non testé ». En \textbf{vision}, les mélanges gaussiens servent à la segmentation d'images, où le nombre de pixels peut dépasser le million et replace la scalabilité au centre du choix ; la soustraction de fond de Stauffer et Grimson~\cite{stauffer1999} modélise chaque pixel par un petit mélange mis à jour par une heuristique inspirée de l'EM en ligne, les composantes de poids élevé et de faible variance étant classées comme fond. En \textbf{bio-informatique}, les mélanges identifient des sous-populations cellulaires dont le nombre est souvent l'objet de l'étude ; la dimension (de l'ordre du millier de gènes) rend la covariance pleine impraticable pour les deux algorithmes (coût en $KD^3$, covariances singulières dès que $N_k < D+1$), d'où une réduction de dimension ou des covariances diagonales, et les mélanges infinis (processus de Dirichlet~\cite{rasmussen2000}) relèvent d'un autre mécanisme que le VB à $K_{\max}$ fini. En \textbf{recommandation}, la factorisation matricielle probabiliste place des priors gaussiens sur les vecteurs latents et l'inférence variationnelle fournit une loi a posteriori utile à l'exploration. Les préférences parfois avancées (EM pour le temps réel, VB pour la segmentation hors ligne ou la génomique, incertitude utile au démarrage à froid) ne sont ni sourcées ni testées ici : \emph{non testé}. Le tableau~\ref{tab:3_1} résume le statut de la preuve par domaine.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{0.14cm}
+\begin{tabular}{|p{3.6cm}|p{5.4cm}|p{5.2cm}|}
+\hline
+\textbf{Domaine} & \textbf{Usage décrit} & \textbf{Statut de la preuve dans ce mémoire} \\
+\hline
+Prix alimentaires (cas pratique) & Régimes de tension des prix, probabilité d'alerte & Expériences répliquées et une période de test (section \ref{sec:res_prix}) \\
+\hline
+Texte & Modèles de thèmes (pLSA, LDA) & Expérience répliquée sur corpus réel \\
+\hline
+Vision & Segmentation, soustraction de fond & Revue : non testé \\
+\hline
+Bio-informatique & Sous-populations cellulaires, annotation de séquences & Revue : non testé \\
+\hline
+Recommandation & Factorisation matricielle probabiliste, démarrage à froid & Revue : non testé \\
+\hline
+\end{tabular}
+\caption{Statut de la preuve par domaine d'application}
+\label{tab:3_1}
+\end{table}
+
+
+\section{Tendances et innovations : variantes avancées de l'inférence variationnelle}\label{sec:variantes_vb}
+Trois variantes répondent chacune à une limite de l'EM variationnel en lot à champ moyen : le coût d'un passage complet sur les données, le calcul analytique des espérances et la rigidité de la famille factorisée. Seule la première est implémentée ici ; aucune conclusion expérimentale ne s'appuie sur les deux autres.
+
+\textbf{Inférence variationnelle stochastique (SVI). }Hoffman, Blei, Wang et Paisley~\cite{hoffman2013} distinguent des variables cachées globales, partagées par toutes les observations (pour le GMM, $\pi$, $\mu_k$, $\Lambda_k$), et locales (les $z_n$). Quand les lois conditionnelles complètes sont dans la famille exponentielle, le gradient \emph{naturel} de l'ELBO par rapport au paramètre naturel global $\lambda$ est la différence entre le paramètre de la loi conditionnelle optimale et $\lambda$ ; ce gradient, qui tient compte de la géométrie de l'espace des lois par la métrique de Fisher, est invariant aux reparamétrisations. La SVI estime ce paramètre optimal sur un mini-lot de taille $B$ (statistiques multipliées par $N/B$, où $N$ est le nombre d'observations) et met à jour $\lambda \leftarrow (1 - \rho_t)\lambda + \rho_t \hat\lambda$, où $\hat\lambda$ est l'estimation bruitée et $\rho_t = (t + \tau)^{-\kappa}$ un pas qui satisfait les conditions de Robbins et Monro ($\kappa \in (0{,}5 ; 1]$, $\tau \geq 0$). Les auteurs l'appliquent à des corpus de plusieurs millions d'articles. La fonction \texttt{svi\_gmm} applique cette mise à jour au GMM (annexe A) comme vérification, non comme bras de comparaison ; elle est l'analogue, pour le VB, de l'EM en ligne (section~\ref{sec:variantes_em}), dont elle hérite la difficulté de réglage du pas. Qu'elle converge plus vite que les mises à jour par gradient ordinaire n'est pas testé ici.
+
+\textbf{Auto-encodeurs variationnels et inférence amortie. }Kingma et Welling~\cite{kingma2014} traitent les variables latentes continues dont les espérances de l'ELBO n'ont pas de forme close : l'astuce de reparamétrisation, qui écrit un tirage de $q_\phi(z \mid x)$ comme une transformation différentiable d'un bruit, donne un estimateur sans biais et différentiable de la borne, et un réseau encodeur fournit les paramètres variationnels de chaque observation (inférence amortie). Elle suppose $z$ continu, alors que l'indicateur d'appartenance du GMM est discret, et l'optimisation par gradient stochastique perd les mises à jour en forme close et la croissance monotone de l'ELBO.
+
+\textbf{Flux normalisants. }Rezende et Mohamed~\cite{rezende2015} enrichissent la famille variationnelle en transformant une loi simple par une suite de bijections dont le déterminant jacobien reste calculable (flux planaires et radiaux), et soutiennent qu'un flux assez long peut approcher le vrai posterior, ce que le champ moyen ne permet pas. C'est le remède à la sous-estimation de la variance par factorisation (section~\ref{sec:kl_inverse}), non évalué ici, au prix, là encore, des mises à jour conjuguées.
+

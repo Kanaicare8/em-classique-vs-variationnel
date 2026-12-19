@@ -292,3 +292,7 @@ RH5, HP4, HP6, HP7 et HT1 citées autant de fois qu'avant la réduction ; aucun 
 | Annexe A | « l'étiquette Git et le DOI Zenodo ... restent à créer » remplacé par « Les résultats de ce mémoire sont ceux de la version de la branche principale de ce dépôt. » | choix 5b |
 | Fin du document | bibliographie déplacée avant les annexes ; pages d'annexes numérotées A-1, B-1, ... | ordre de la référence (choix 4) |
 | Annexe E (nouvelle) | « Captures d'écran des applications » : 5 pages de la démo (page « Nouveau relevé » écartée : précalcul non lancé), 6 pages de l'outil de suivi (base de comptes temporaire, compte fictif, base réelle intacte) | choix 3b ; captures du 15/12/2026 |
+
+## 2026-12-19 : mémoire ramené à 100 pages (D-28)
+
+Détail des choix dans `DECISIONS.md` (D-28). Contenu retiré du PDF conservé dans `memoire/annexes_archivees.tex` (sections datées du 2026-12-19). Aucun chiffre modifié. Avant : 152 pages ; après : 100 pages (début 14, corps 1 à 75, bibliographie 76 à 78, annexes A, B, C).

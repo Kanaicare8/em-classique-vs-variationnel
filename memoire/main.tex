@@ -23,9 +23,11 @@
 % 
 % Mise en page
 % 
-\usepackage[a4paper,left=3cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage[a4paper,left=2.5cm,right=2cm,top=2.2cm,bottom=2.2cm]{geometry}
 \usepackage{setspace}
-\onehalfspacing
+\setstretch{1.15}
+\setcounter{tocdepth}{1}% table des matières : chapitres et sections (D-28)
+\usepackage{etoolbox}\makeatletter\patchcmd{\l@chapter}{\vskip 1.0em}{\vskip 0.45em}{}{}\patchcmd{\l@part}{\addvspace{2.25em}}{\addvspace{1em}}{}{}\makeatother
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -44,8 +46,13 @@
 % Titres de chapitres/sections
 % 
 \usepackage{titlesec}
+% Bandeau de partie en tête du premier chapitre de la partie, au lieu d'une page entière (D-28)
+\gdef\bandeaupartie{}
+\newcommand{\partie}[1]{\clearpage\refstepcounter{part}\addcontentsline{toc}{part}{\thepart\hspace{1em}#1}\gdef\bandeaupartie{#1}}
+\newcommand{\afficherbandeau}{\ifx\bandeaupartie\empty\else
+  {\centering\normalfont\large\bfseries\partieordinal{\value{part}} : \bandeaupartie\par}\vspace{4pt}\hrule\vspace{18pt}\gdef\bandeaupartie{}\fi}
 \titleformat{\chapter}[display]
-  {\normalfont\bfseries\Large}
+  {\afficherbandeau\normalfont\bfseries\Large}
   {\chaptertitlename\ \thechapter}{20pt}{\Large}
 \titlespacing*{\chapter}{0pt}{0pt}{30pt}
 % pages de partie : « Première partie », puis le titre (mémoire de référence)
@@ -130,6 +137,7 @@
 \usepackage{csquotes}
 \usepackage[backend=biber, style=ieee, sorting=none]{biblatex}
 \addbibresource{references.bib}
+\renewcommand*{\bibfont}{\footnotesize}\setlength{\bibitemsep}{1pt}% bibliographie compacte (D-28)
 \DefineBibliographyStrings{french}{volume = {vol\adddot}, volumes = {vol\adddot}, jourvol = {vol\adddot}}   % « vol. » (IEEE), pas « t. »
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
@@ -271,14 +279,15 @@ Par\\[4pt]
 % =======================================================================
 % SOMMAIRE, LISTES
 % =======================================================================
+\begingroup\singlespacing
 \tableofcontents
 \clearpage
 \renewcommand{\listfigurename}{Table des figures}
 \listoffigures
-\clearpage
 \renewcommand{\listtablename}{Liste des tableaux}
-\listoftables
+\vspace{1.5em}{\let\clearpage\relax\listoftables}% à la suite de la table des figures (D-28)
 \clearpage
+\endgroup
 \input{abreviations.tex}
 \clearpage
 

@@ -140,7 +140,7 @@ def agreger(rapide: bool):
         v = [l[cle] for l in L if l[cle] == l[cle]]
         return sum(v) / len(v) if v else float("nan")
     E.ecrire_csv("validation_resume", [
-        {"mesure": "densite du melange ajuste en x = 2,0 (eq. 1.10)", "valeur": t12["densite_x2"]},
+        {"mesure": "densite du melange ajuste en x = 2,0 (eq. 1.9)", "valeur": t12["densite_x2"]},
         {"mesure": "moyenne empirique du premier groupe", "valeur": t12["moyennes_groupes"][0]},
         {"mesure": "moyenne empirique du second groupe", "valeur": t12["moyennes_groupes"][1]},
         {"mesure": "p(O) forward-backward", "valeur": t14["proba"]},

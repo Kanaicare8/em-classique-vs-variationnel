@@ -3,7 +3,7 @@ module.exports = function (O) {
   const { pres, C, H, B, W, M, HAUT, BAS, image, eq, texte, rect, points, carte, source, tableau, page, VIS, VISM, FIGM, LOGO } = O;
 
   // ───────────── 1. Page de garde
-  {
+  O.D[1] = (opt = {}) => {
     const s = pres.addSlide();
     O.couverture("Page de garde");
     s.background = { color: C.BLANC };
@@ -39,10 +39,10 @@ module.exports = function (O) {
         ["Le titre dit « applications » : lesquelles ?", "Le cas pratique sur les prix alimentaires du PAM au Cameroun (repérage de régimes de tension) et une comparaison pLSA contre LDA sur un corpus de texte (20 Newsgroups)."],
       ],
     }));
-  }
+  };
 
   // ───────────── 2. Plan
-  {
+  O.D[2] = (opt = {}) => {
     const s = page({ partie: -1, section: "Plan de la présentation", titre: "Une progression en sept parties",
       notes: {
         objectif: "Donner au jury la carte de la présentation : d'abord les fondements (histoire, EM, inférence variationnelle), puis la comparaison théorique, puis mon travail et ses résultats.",
@@ -67,10 +67,10 @@ module.exports = function (O) {
       texte(s, it[2], { x: M + 6.0, y, w: 5.0, h: 0.6, fontSize: 14, color: C.INK, valign: "middle" });
       texte(s, "diapos " + it[3], { x: W - M - 1.4, y, w: 1.4, h: 0.6, fontSize: 12, color: C.GRIS, align: "right", valign: "middle" });
     });
-  }
+  };
 
   // ───────────── 3. Contexte
-  {
+  O.D[3] = (opt = {}) => {
     const s = page({ partie: 0, section: "Partie 1 · Contexte général", titre: "Des groupes cachés dans les données",
       notes: {
         objectif: "Montrer le problème concret : beaucoup de données sont faites de sous-populations que l'on n'observe pas directement. D'où deux questions pratiques : combien de groupes, et avec quelle confiance ?",
@@ -94,10 +94,10 @@ module.exports = function (O) {
     image(s, FIGM("fig03"), M + 5.9, HAUT, W - 2 * M - 5.9, BAS - HAUT - 0.45);
     texte(s, "Jeu de référence du mémoire : 3 groupes gaussiens, 100 points chacun (N = 300).", { x: M + 5.9, y: BAS - 0.4, w: W - 2 * M - 5.9, h: 0.35, fontSize: 11.5, color: C.GRIS, align: "center" });
     source(s, "Source : mémoire, introduction et figure 3.2.");
-  }
+  };
 
   // ───────────── 4. Histoire des modèles de mélange
-  {
+  O.D[4] = (opt = {}) => {
     const s = page({ partie: 0, section: "Partie 1 · Historique des modèles de mélange", titre: "Des fondements statistiques aux algorithmes d'estimation",
       notes: {
         objectif: "Situer historiquement les modèles de mélange et séparer deux familles de contributions : ceux qui ont posé l'idée statistique du mélange, et ceux qui ont donné les algorithmes d'estimation utilisés aujourd'hui.",
@@ -136,10 +136,10 @@ module.exports = function (O) {
     rect(s, M, HAUT + 0.02, 0.25, 0.25, C.AMBRE); texte(s, "Fondements statistiques (idée du mélange, données)", { x: M + 0.35, y: HAUT, w: 6, h: 0.3, fontSize: 12.5 });
     rect(s, M + 6.4, HAUT + 0.02, 0.25, 0.25, C.BLEU); texte(s, "Algorithmes d'estimation et références modernes", { x: M + 6.75, y: HAUT, w: 5.5, h: 0.3, fontSize: 12.5 });
     texte(s, "* Référence hors bibliographie du mémoire, vérifiée : Newcomb, Amer. J. Math. 8 (1886) 343-366 ; Pearson, Phil. Trans. R. Soc. A 185 (1894) 71-110 ; Day, Biometrika 56 (1969) 463-474.", { x: M, y: 6.33, w: W - 2 * M, h: 0.35, fontSize: 10.5, color: C.GRIS });
-  }
+  };
 
   // ───────────── 5. Le modèle de mélange gaussien
-  {
+  O.D[5] = (opt = {}) => {
     const s = page({ partie: 0, section: "Partie 1 · Fondements du mélange gaussien (GMM)", titre: "Une population faite de K groupes gaussiens",
       notes: {
         objectif: "Définir précisément le mélange gaussien : la densité (éq. 1.9), le modèle génératif avec la variable latente z, et le rôle de chaque paramètre.",
@@ -177,10 +177,10 @@ module.exports = function (O) {
     rect(s, M + 7.55, HAUT + 4.4, W - 2 * M - 7.55, 0.8, C.PALE);
     texte(s, "Appartenance probabiliste : un point entre deux cloches appartient « un peu » à chacune.", { x: M + 7.7, y: HAUT + 4.45, w: W - 2 * M - 7.85, h: 0.7, fontSize: 13, color: C.FONCE, valign: "middle" });
     source(s, "Source : mémoire, section 1.4 ; Bishop (2006), chapitre 9.");
-  }
+  };
 
   // ───────────── 6. Pourquoi la vraisemblance est difficile
-  {
+  O.D[6] = (opt = {}) => {
     const s = page({ partie: 0, section: "Partie 1 · Le problème des données incomplètes", titre: "Le « log d'une somme » : pourquoi le maximum de vraisemblance direct est difficile",
       notes: {
         objectif: "Expliquer pourquoi on ne peut pas maximiser directement la vraisemblance d'un mélange, ce qui motive l'algorithme EM.",
@@ -211,10 +211,10 @@ module.exports = function (O) {
     texte(s, "Idée de l'EM", { x: M + 0.25, y: HAUT + 3.78, w: 4, h: 0.4, fontFace: H, fontSize: 17, color: C.BLANC });
     points(s, [["Étape E : ", "à paramètres fixés, remplacer Z inconnu par sa loi a posteriori (des probabilités d'appartenance)."], ["Étape M : ", "maximiser la vraisemblance complète « en moyenne » : on retrouve des formules fermées pondérées."]], M + 0.25, HAUT + 4.2, W - 2 * M - 0.5, 0.95, 14.5, { couleur: C.BLANC, couleurGras: "BFD4F2", couleurPuce: "BFD4F2" });
     source(s, "Source : mémoire, section 1.3, éq. 1.3 et 1.4.");
-  }
+  };
 
   // ───────────── 7. Naissance de l'EM
-  {
+  O.D[7] = (opt = {}) => {
     const s = page({ partie: 0, section: "Partie 1 · Historique de l'algorithme EM", titre: "1977 : Dempster, Laird et Rubin unifient des méthodes antérieures",
       notes: {
         objectif: "Présenter la naissance de l'EM sans la confondre avec l'origine des mélanges : l'article de 1977 donne une forme générale à des méthodes particulières déjà connues.",
@@ -257,10 +257,10 @@ module.exports = function (O) {
       "Les mélanges (Newcomb 1886, Pearson 1894) précèdent l'EM de près d'un siècle : l'EM est une méthode d'estimation, pas l'origine du modèle.",
     ], { fs: 12, puces: false });
     texte(s, "* Hors bibliographie du mémoire, référence vérifiée.", { x: M, y: 6.35, w: 8, h: 0.3, fontSize: 10.5, color: C.GRIS });
-  }
+  };
 
   // ───────────── 8. Définitions de l'EM
-  {
+  O.D[8] = (opt = {}) => {
     const s = page({ partie: 1, section: "Partie 2 · Présentation de l'EM classique", titre: "Définitions : vraisemblance, variables latentes et borne de Jensen",
       notes: {
         objectif: "Poser le vocabulaire (observé, latent, paramètre, vraisemblance, log-vraisemblance, maximum de vraisemblance) et montrer d'où vient la borne inférieure que l'EM maximise.",
@@ -294,10 +294,10 @@ module.exports = function (O) {
     rect(s, M + 6.7, HAUT + 3.35, W - 2 * M - 6.7, 1.8, C.FONCE);
     points(s, [["Étape E : ", "maximiser la borne en q, ce qui donne q(Z) = p(Z | X, θ^t) et la rend égale à ℓ(θ^t)."], ["Étape M : ", "maximiser la borne en θ, q fixé."], ["La même borne ", "sert à l'EM variationnel (diapositive 17)."]], M + 6.85, HAUT + 3.45, W - 2 * M - 7.0, 1.65, 13.5, { couleur: C.BLANC, couleurGras: "BFD4F2", couleurPuce: "BFD4F2" });
     source(s, "Source : mémoire, sections 1.2-1.3 ; Dempster, Laird et Rubin (1977) ; Neal et Hinton (1998).");
-  }
+  };
 
   // ───────────── 9. Étape E
-  {
+  O.D[9] = (opt = {}) => {
     const s = page({ partie: 1, section: "Partie 2 · Fondements mathématiques de l'EM classique", titre: "Étape E : la fonction Q et les responsabilités",
       notes: {
         objectif: "Expliquer l'étape E : ce qu'est la fonction Q, pourquoi on calcule une espérance, et comment se calculent les responsabilités dans un GMM.",
@@ -334,10 +334,10 @@ module.exports = function (O) {
     texte(s, "(1.15)", { x: W - M - 0.8, y: HAUT + 3.98, w: 0.6, h: 0.3, fontSize: 12, color: C.GRIS, align: "right" });
     texte(s, "Coût de l'étape E : O(NKD²) + O(KD³). Après l'étape E, la borne (1.6) est égale à ℓ(θ^t).", { x: M, y: HAUT + 4.65, w: W - 2 * M, h: 0.4, fontSize: 13, color: C.INK });
     source(s, "Source : mémoire, section 1.7.1 ; Dempster, Laird et Rubin (1977) ; Bishop (2006), section 9.2.");
-  }
+  };
 
   // ───────────── 10. Étape M
-  {
+  O.D[10] = (opt = {}) => {
     const s = page({ partie: 1, section: "Partie 2 · Fondements mathématiques de l'EM classique", titre: "Étape M : mises à jour fermées des poids, moyennes et covariances",
       notes: {
         objectif: "Montrer comment l'étape M met à jour π, μ et Σ, et l'interprétation intuitive de ces formules.",
@@ -381,10 +381,10 @@ module.exports = function (O) {
     rect(s, M, HAUT + 3.95, 7.05, 1.2, C.FONCE);
     points(s, [["Dérivation : ", "lagrangien pour π (Σ π_k = 1), dérivées nulles pour μ_k et Σ_k."], ["N_k = Σ_i r_ik ", "est réel, pas forcément entier."]], M + 0.2, HAUT + 4.05, 6.7, 1.05, 13.5, { couleur: C.BLANC, couleurGras: "BFD4F2", couleurPuce: "BFD4F2" });
     source(s, "Source : mémoire, section 1.7.1, éq. 1.14 ; Bishop (2006), section 9.2.2.");
-  }
+  };
 
   // ───────────── 11. Propriétés (réserve)
-  {
+  O.D[11] = (opt = {}) => {
     const s = page({ partie: 1, reserve: true, section: "Partie 2 · Propriétés théoriques de l'EM", titre: "Croissance monotone, convergence locale et vitesse linéaire",
       notes: {
         objectif: "Diapositive de réserve : préciser les garanties théoriques de l'EM et leurs limites pour le GMM.",
@@ -419,10 +419,10 @@ module.exports = function (O) {
       ["Mais : ", "la convergence se fait vers un point stationnaire (maximum local ou point selle), et l'arrêt dépend du critère commun."],
     ], { fs: 14 });
     source(s, "Source : mémoire, sections 1.7.1 f) et 1.7.2 ; Dempster, Laird et Rubin (1977) ; Wu (1983).");
-  }
+  };
 
   // ───────────── 12. Limites de l'EM
-  {
+  O.D[12] = (opt = {}) => {
     const s = page({ partie: 1, section: "Partie 2 · Limites de l'EM classique", titre: "Cinq limites qui motivent une autre approche",
       notes: {
         objectif: "Présenter les limites de l'EM classique qui motivent le passage au bayésien variationnel, en restant précis sur ce qui est un défaut réel et ce qui se corrige.",
@@ -449,10 +449,10 @@ module.exports = function (O) {
     rect(s, M, HAUT + 4.1, W - 2 * M, 1.05, C.PALE);
     texte(s, "Précision d'équité : l'EM de mon mémoire est régularisé (εI ajouté à chaque Σ_k, ε calibré). Comparer « EM sans protection » à « VB protégé » serait inexact.", { x: M + 0.25, y: HAUT + 4.15, w: W - 2 * M - 0.5, h: 0.95, fontSize: 14, color: C.FONCE, valign: "middle" });
     source(s, "Source : mémoire, sections 1.7.5 et 3.5.2.");
-  }
+  };
 
   // ───────────── 13. BIC
-  {
+  O.D[13] = (opt = {}) => {
     const s = page({ partie: 1, section: "Partie 2 · Choisir K avec l'EM", titre: "Sélection externe de K : BIC, AIC et ICL",
       notes: {
         objectif: "Expliquer la sélection de K pour l'EM : on ajuste l'EM pour plusieurs valeurs de K et on garde celle qui minimise le critère. Montrer l'exemple réel du mémoire.",
@@ -493,5 +493,5 @@ module.exports = function (O) {
     rect(s, M + 6.9, HAUT + 3.45, W - 2 * M - 6.9, 1.7, C.PALE);
     points(s, [["Les trois critères retrouvent K = 3 ", "(BIC 1972,74)."], ["De K = 3 à 6, ", "la log-vraisemblance ne gagne que 1,67."], ["Base de comparaison retenue : ", "EM-BIC et EM-ICL contre VB."]], M + 7.05, HAUT + 3.55, W - 2 * M - 7.2, 1.55, 13);
     source(s, "Source : mémoire, section 3.5.3 et tableau 4.2 (section 4.2.1). * Schwarz, Ann. Stat. 6(2) (1978) 461-464, hors bibliographie du mémoire.");
-  }
+  };
 };

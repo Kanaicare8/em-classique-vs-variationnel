@@ -5,7 +5,7 @@ module.exports = function (O) {
   const num = (s, n, x, y) => texte(s, "(" + n + ")", { x, y, w: 0.8, h: 0.3, fontSize: 12, color: C.GRIS, align: "right" });
 
   // ───────────── 14. Histoire de l'inférence variationnelle
-  {
+  O.D[14] = (opt = {}) => {
     const s = page({ partie: 2, section: "Partie 3 · Historique de l'inférence variationnelle", titre: "Du champ moyen de la physique au bayésien variationnel",
       notes: {
         objectif: "Retracer l'apparition de l'inférence variationnelle sans désigner d'inventeur unique, et distinguer l'idée (approximation de champ moyen) de son usage pour les modèles probabilistes et les mélanges.",
@@ -43,14 +43,14 @@ module.exports = function (O) {
       y += hs[i];
     });
     texte(s, "* Hors bibliographie du mémoire, référence vérifiée (voir bibliographie complète, diapositives 41-42). Aucun inventeur unique : l'idée s'est construite entre 1987 et 2003.", { x: M, y: 6.38, w: W - 2 * M, h: 0.32, fontSize: 10.5, color: C.GRIS });
-  }
+  };
 
   // ───────────── 15. Pourquoi approximer
-  {
+  O.D[15] = (opt = {}) => {
     const s = page({ partie: 2, section: "Partie 3 · Fondements de l'inférence variationnelle", titre: "Le cadre bayésien et le problème de l'évidence p(X)",
       notes: {
-        objectif: "Expliquer pourquoi on veut une loi a posteriori, et pourquoi on ne peut pas la calculer exactement dans un mélange : l'évidence p(X) est une intégrale et une somme intraitables.",
-        oral: "Le bayésien traite les paramètres comme des variables aléatoires. Avant les données, la loi a priori p(θ) résume ce que l'on sait ; après, la loi a posteriori p(θ | X) combine ce savoir et la vraisemblance par la formule de Bayes. Le problème est le dénominateur, l'évidence p(X). Pour un mélange, il faut intégrer sur tous les paramètres et sommer sur toutes les affectations possibles des N points aux K groupes, soit K puissance N termes : avec 300 points et 6 groupes, c'est astronomique. On ne peut donc pas calculer le posterior exact. Deux familles de solutions : l'échantillonnage (MCMC), exact asymptotiquement mais coûteux, et l'inférence variationnelle, qui cherche la meilleure approximation dans une famille simple. Pour le GMM, on choisit des priors conjugués : Dirichlet sur les poids, Normal-Wishart sur les moyennes et précisions, ce qui donne des mises à jour en forme fermée.",
+        objectif: "Expliquer pourquoi on veut une loi a posteriori, et pourquoi on ne peut pas la calculer exactement dans un mélange : l'évidence p(X) est une intégrale et une somme intraitables." + (opt.histoire ? " Situer en une phrase l'origine de l'inférence variationnelle (bandeau du bas)." : ""),
+        oral: "Le bayésien traite les paramètres comme des variables aléatoires. Avant les données, la loi a priori p(θ) résume ce que l'on sait ; après, la loi a posteriori p(θ | X) combine ce savoir et la vraisemblance par la formule de Bayes. Le problème est le dénominateur, l'évidence p(X). Pour un mélange, il faut intégrer sur tous les paramètres et sommer sur toutes les affectations possibles des N points aux K groupes, soit K puissance N termes : avec 300 points et 6 groupes, c'est astronomique. On ne peut donc pas calculer le posterior exact. Deux familles de solutions : l'échantillonnage (MCMC), exact asymptotiquement mais coûteux, et l'inférence variationnelle, qui cherche la meilleure approximation dans une famille simple. Pour le GMM, on choisit des priors conjugués : Dirichlet sur les poids, Normal-Wishart sur les moyennes et précisions, ce qui donne des mises à jour en forme fermée." + (opt.histoire ? " Un mot d'histoire, en bas de la diapositive : l'inférence variationnelle n'a pas d'inventeur unique. Elle vient de l'approximation de champ moyen de la physique, reprise en apprentissage par Peterson et Anderson en 1987 ; elle minimise la divergence de Kullback et Leibler (1951). Hinton et van Camp (1993), Saul, Jaakkola et Jordan (1996) et Jordan et al. (1999) la développent pour les réseaux et les modèles graphiques. Pour les mélanges, le bayésien variationnel apparaît vers 2000 avec Attias (cité pour l'historique, non consulté), Ghahramani et Beal, puis Corduneanu et Bishop (2001) et la thèse de Beal (2003) ; Bishop (2006) donne la forme du GMM que j'implémente. Viennent ensuite Wainwright et Jordan (2008), l'inférence stochastique (Hoffman et al. 2013), les auto-encodeurs variationnels (Kingma et Welling 2014) et la revue de Blei et al. (2017)." : ""),
         formules: [
           "Éq. 1.10 : p(θ | X) = p(X | θ) p(θ) / p(X), avec p(X) = ∫ p(X | θ) p(θ) dθ.",
           "p(θ) : loi a priori ; p(X | θ) : vraisemblance ; p(θ | X) : loi a posteriori ; p(X) : vraisemblance marginale ou évidence.",
@@ -60,10 +60,11 @@ module.exports = function (O) {
         ],
         simple: "La formule de Bayes est simple à écrire, mais son dénominateur demande d'additionner un nombre gigantesque de cas. On renonce au calcul exact et on cherche une bonne approximation.",
         questions: [
+          ...(opt.histoire ? [["Qui a inventé l'EM variationnel ?", "Personne seul : il s'est construit entre 1987 et 2003. Pour les mélanges, Attias (2000), Ghahramani et Beal (2000), Corduneanu et Bishop (2001) et la thèse de Beal (2003) sont les jalons ; je suis les équations de Bishop (2006), section 10.2."]] : []),
           ["Pourquoi pas MCMC ?", "MCMC est asymptotiquement exact mais coûteux et son diagnostic de convergence est délicat ; dans un mélange, il souffre aussi du « label switching ». Le mémoire retient le VB pour sa vitesse et ses formes fermées, et propose une comparaison à un posterior par MCMC comme perspective, pour avoir une référence calibrée."],
           ["Qu'apporte la conjugaison ?", "Des mises à jour analytiques : chaque facteur de q reste dans la famille du prior (Dirichlet pour π, Normal-Wishart pour (μ_k, Λ_k)), on met seulement à jour ses paramètres."],
         ],
-        renvoi: "Section 1.5 (cadre bayésien, éq. 1.10, distributions conjuguées) ; section 1.8.2 a).",
+        renvoi: "Section 1.5 (cadre bayésien, éq. 1.10, distributions conjuguées) ; section 1.8.2 a)." + (opt.histoire ? " Historique : chapitre 2, section 2.2. Hors bibliographie du mémoire, références vérifiées : Kullback et Leibler 1951 ; Saul, Jaakkola et Jordan 1996 ; Jaakkola et Jordan 2000 ; Ghahramani et Beal 2000 ; Beal 2003 ; Wainwright et Jordan 2008." : ""),
       } });
     rect(s, M, HAUT + 0.05, W - 2 * M, 0.95, C.PALE);
     eq(s, "bayes", M + 0.25, HAUT + 0.15, { echelle: 0.62, w: 10.5 });
@@ -75,19 +76,27 @@ module.exports = function (O) {
       texte(s, p[0], { x: x + 0.1, y: HAUT + 1.25, w: 2.7, h: 0.4, fontFace: "Cambria Math", fontSize: 17, color: C.FONCE, align: "center" });
       texte(s, p[1] + " : " + p[2], { x: x + 0.1, y: HAUT + 1.65, w: 2.7, h: 0.55, fontSize: 12, color: C.INK, align: "center" });
     });
-    carte(s, M, HAUT + 2.5, 6.1, 2.65, "Pourquoi p(X) est intraitable dans un mélange", [
+    const hc = opt.histoire ? 2.12 : 2.65;
+    carte(s, M, HAUT + 2.5, 6.1, hc, "Pourquoi p(X) est intraitable dans un mélange", [
       "p(X) = ∫ Σ_Z p(X, Z | θ) p(θ) dθ.",
       "La somme sur Z compte K^N affectations (N = 300, K = 6 : 6³⁰⁰ termes).",
       ["Solutions : ", "MCMC (exact asymptotiquement, coûteux) ou inférence variationnelle (approximation par optimisation)."],
     ], { couleur: C.AMBRE, fs: 13 });
-    carte(s, M + 6.35, HAUT + 2.5, W - 2 * M - 6.35, 2.65, "Priors conjugués du GMM bayésien", null);
+    carte(s, M + 6.35, HAUT + 2.5, W - 2 * M - 6.35, hc, "Priors conjugués du GMM bayésien", null);
     eq(s, "priors", M + 6.5, HAUT + 3.05, { echelle: 0.42, w: W - 2 * M - 6.65 });
-    points(s, ["Dirichlet sur les poids, Normal-Wishart sur (μ_k, Λ_k).", "Conjugaison : formes fermées dans l'EM variationnel."], M + 6.5, HAUT + 3.7, W - 2 * M - 6.65, 1.4, 13);
-    source(s, "Source : mémoire, section 1.5, éq. 1.10 ; Bishop (2006), sections 2.2-2.3 et 10.2.");
-  }
+    points(s, ["Dirichlet sur les poids, Normal-Wishart sur (μ_k, Λ_k).", "Conjugaison : formes fermées dans l'EM variationnel."], M + 6.5, HAUT + 3.7, W - 2 * M - 6.65, hc - 1.25, 13);
+    if (opt.histoire) {
+      rect(s, M, HAUT + 4.72, W - 2 * M, 0.5, C.PALE2, { bord: C.LIGNE });
+      texte(s, [
+        { text: "Origine de l'inférence variationnelle : ", options: { bold: true, color: C.FONCE } },
+        { text: "champ moyen de la physique (Peterson et Anderson 1987), KL (Kullback et Leibler 1951 *), réseaux et modèles graphiques (1993-1999), bayésien variationnel pour les mélanges vers 2000 (Ghahramani et Beal *, Corduneanu et Bishop 2001, Beal 2003 *), Bishop 2006.", options: { color: C.INK } },
+      ], { x: M + 0.1, y: HAUT + 4.72, w: W - 2 * M - 0.2, h: 0.5, fontSize: 10.5, valign: "middle" });
+    }
+    source(s, "Source : mémoire, section 1.5, éq. 1.10 ; Bishop (2006), sections 2.2-2.3 et 10.2." + (opt.histoire ? " * Hors bibliographie du mémoire, référence vérifiée." : ""));
+  };
 
   // ───────────── 16. KL
-  {
+  O.D[16] = (opt = {}) => {
     const s = page({ partie: 2, section: "Partie 3 · Fondements de l'inférence variationnelle", titre: "La divergence de Kullback-Leibler et ses deux effets",
       notes: {
         objectif: "Définir la divergence KL, ses propriétés, et expliquer les deux effets du choix de la KL inverse dans le VB : la recherche d'un mode et la sous-estimation de la variance.",
@@ -116,10 +125,10 @@ module.exports = function (O) {
     image(s, VISM("kl_inverse"), M + 7.25, HAUT + 0.05, W - 2 * M - 7.25, 4.4);
     texte(s, "Figure 1.1 du mémoire : le q qui minimise KL[q‖p] se concentre sur un mode (tirets).", { x: M + 7.25, y: HAUT + 4.5, w: W - 2 * M - 7.25, h: 0.6, fontSize: 11, color: C.GRIS, align: "center" });
     source(s, "Source : mémoire, section 1.6 ; Kullback et Leibler (1951), Ann. Math. Stat. 22(1), 79-86 (hors bibliographie du mémoire) ; Bishop (2006), section 10.1.2.");
-  }
+  };
 
   // ───────────── 17. ELBO
-  {
+  O.D[17] = (opt = {}) => {
     const s = page({ partie: 2, section: "Partie 3 · ELBO et divergence KL", titre: "La décomposition fondamentale : log p(X) = ELBO + KL",
       notes: {
         objectif: "Présenter la décomposition fondamentale et l'ELBO, montrer pourquoi maximiser l'ELBO revient à minimiser la KL, et distinguer maximiser une vraisemblance et maximiser une borne.",
@@ -152,10 +161,10 @@ module.exports = function (O) {
     image(s, VISM("elbo_decomposition"), M + 7.85, HAUT + 0.2, W - 2 * M - 7.85, 4.2);
     texte(s, "Schéma de la décomposition (mémoire, figure de la section 1.6.2).", { x: M + 7.85, y: HAUT + 4.5, w: W - 2 * M - 7.85, h: 0.5, fontSize: 11, color: C.GRIS, align: "center" });
     source(s, "Source : mémoire, sections 1.6.2 et 1.8.2 ; Jordan et al. (1999) ; Blei, Kucukelbir et McAuliffe (2017).");
-  }
+  };
 
   // ───────────── 18. Une même borne, trois niveaux
-  {
+  O.D[18] = (opt = {}) => {
     const s = page({ partie: 2, section: "Partie 3 · Présentation de l'EM variationnel", titre: "Une même borne, trois niveaux d'inférence (Neal et Hinton, 1998)",
       notes: {
         objectif: "Montrer que l'EM classique et l'EM variationnel maximisent la même ELBO avec des familles différentes pour θ ; introduire les trois niveaux et le MAP-EM, comparateur intermédiaire du mémoire.",
@@ -189,10 +198,10 @@ module.exports = function (O) {
     rect(s, M + 7.4, HAUT + 4.05, W - 2 * M - 7.4, 1.1, C.FONCE);
     texte(s, "L'EM est un cas particulier de l'inférence variationnelle (q(θ) réduit à une Dirac) : une généralisation, non une méthode opposée.", { x: M + 7.55, y: HAUT + 4.1, w: W - 2 * M - 7.7, h: 1.0, fontSize: 13, color: C.BLANC, valign: "middle" });
     source(s, "Source : mémoire, section 3.4 et figure 3.1 ; Neal et Hinton (1998).");
-  }
+  };
 
   // ───────────── 19. EM variationnel, cadre général
-  {
+  O.D[19] = (opt = {}) => {
     const s = page({ partie: 2, section: "Partie 3 · L'EM variationnel : cadre général", titre: "Champ moyen et mise à jour optimale d'un facteur",
       notes: {
         objectif: "Présenter l'EM variationnel dans sa forme générale, valable pour tout modèle : le problème d'optimisation, l'hypothèse du champ moyen et la formule de mise à jour d'un facteur. Bien signaler que ce sont des équations générales, distinctes de celles du modèle implémenté.",
@@ -231,10 +240,10 @@ module.exports = function (O) {
     rect(s, M, HAUT + 3.95, W - 2 * M, 1.2, C.FONCE);
     points(s, [["Approximation : ", "q* n'est pas le posterior exact, mais la meilleure loi factorisée au sens de la KL inverse."], ["Les priors ", "entrent dans p(X, Z, θ) = p(X | Z, θ) p(Z | π) p(π) p(μ, Λ) : ils pèsent sur chaque mise à jour."]], M + 0.2, HAUT + 4.02, W - 2 * M - 0.4, 1.1, 13.5, blanc);
     source(s, "Source : mémoire, sections 1.8.2-1.8.3 ; Bishop (2006), section 10.1 ; Blei et al. (2017).");
-  }
+  };
 
   // ───────────── 20. Priors et hyperparamètres
-  {
+  O.D[20] = (opt = {}) => {
     const s = page({ partie: 2, section: "Partie 3 · Distributions a priori et hyperparamètres (modèle implémenté)", titre: "Dirichlet, Normal-Wishart et Kmax : paramètres et hyperparamètres",
       notes: {
         objectif: "Présenter les priors du modèle implémenté et bien distinguer trois niveaux : les paramètres du modèle (π, μ, Λ), les hyperparamètres des priors (α₀, m₀, β₀, W₀, ν₀, Kmax), et les paramètres variationnels de q (α_k, β_k, m_k, ν_k, W_k).",
@@ -270,10 +279,10 @@ module.exports = function (O) {
     image(s, VIS("dirichlet"), M + 7.6, HAUT + 0.95, W - 2 * M - 7.6, 3.4);
     texte(s, "Dirichlet à deux composantes selon α₀ (illustration, forme exacte de la densité) : α₀ petit pousse vers des poids inégaux.", { x: M + 7.6, y: HAUT + 4.4, w: W - 2 * M - 7.6, h: 0.75, fontSize: 11, color: C.GRIS, align: "center" });
     source(s, "Source : mémoire, sections 1.5, 1.8.3 et 4.2.2 ; Bishop (2006), section 10.2.");
-  }
+  };
 
   // ───────────── 21. Mises à jour du modèle implémenté (réserve)
-  {
+  O.D[21] = (opt = {}) => {
     const s = page({ partie: 2, reserve: true, section: "Partie 3 · Équations du modèle implémenté", titre: "Étapes E et M variationnelles du GMM bayésien",
       notes: {
         objectif: "Diapositive de réserve : donner les équations exactes du modèle implémenté (GMM bayésien, Bishop 2006, section 10.2), issues de la formule générale 1.20 appliquée aux priors conjugués.",
@@ -313,10 +322,10 @@ module.exports = function (O) {
     num(s, "1.21", W - M - 0.9, HAUT + 4.37);
     carte(s, M + 9.2, HAUT + 1.5, W - 2 * M - 9.2, 1.65, "À retenir", ["ψ : fonction digamma.", "D/β_k : incertitude sur μ_k.", "Priors = observations fictives."], { fs: 12 });
     source(s, "Source : mémoire, section 1.8.3, éq. 1.21 à 1.25 ; Bishop (2006), éq. 10.46-10.65.");
-  }
+  };
 
   // ───────────── 22. Élagage
-  {
+  O.D[22] = (opt = {}) => {
     const s = page({ partie: 2, section: "Partie 3 · Élagage des composantes", titre: "Partir de Kmax et en garder moins : le rôle de ψ et de α₀",
       notes: {
         objectif: "Expliquer le mécanisme d'élagage par E[log π_k] et la digamma, le seuil théorique de Rousseau et Mengersen, et insister : le VB ne découvre pas K indépendamment de ses réglages.",
@@ -348,10 +357,10 @@ module.exports = function (O) {
     image(s, VISM("elagage"), M + 7.65, HAUT + 0.05, W - 2 * M - 7.65, 4.4);
     texte(s, "Figure 1.2 du mémoire : ψ(α_k) ≈ −1/α_k tend vers −∞ quand α_k → 0.", { x: M + 7.65, y: HAUT + 4.5, w: W - 2 * M - 7.65, h: 0.6, fontSize: 11, color: C.GRIS, align: "center" });
     source(s, "Source : mémoire, section 1.8.4 ; Rousseau et Mengersen (2011) ; Corduneanu et Bishop (2001) ; Bishop (2006), section 10.2.");
-  }
+  };
 
   // ───────────── 23. Formules côte à côte
-  {
+  O.D[23] = (opt = {}) => {
     const s = page({ partie: 3, section: "Partie 4 · Comparaison théorique des méthodes", titre: "Les deux algorithmes côte à côte",
       notes: {
         objectif: "Mettre en regard, étape par étape, ce que fait chaque algorithme, et faire ressortir l'idée essentielle : l'EM estime θ par maximum de vraisemblance, le VB optimise une approximation du posterior en maximisant une borne.",
@@ -384,10 +393,10 @@ module.exports = function (O) {
     rect(s, M, HAUT + 4.15, W - 2 * M, 1.0, C.FONCE);
     texte(s, "L'EM classique estime les paramètres par maximum de vraisemblance ; l'EM variationnel optimise une approximation de la loi a posteriori en maximisant une borne inférieure variationnelle. Ni l'un ni l'autre n'est supérieur par principe.", { x: M + 0.25, y: HAUT + 4.18, w: W - 2 * M - 0.5, h: 0.94, fontFace: H, fontSize: 14, color: C.BLANC, valign: "middle" });
     source(s, "Source : mémoire, sections 1.7, 1.8 et 3.4.");
-  }
+  };
 
   // ───────────── 24. Tableau comparatif
-  {
+  O.D[24] = (opt = {}) => {
     const s = page({ partie: 3, section: "Partie 4 · Comparaison théorique des méthodes", titre: "Tableau comparatif sur onze critères",
       notes: {
         objectif: "Synthétiser la comparaison théorique sur les critères demandés, sans présenter le VB comme supérieur, et rattacher chaque point à son niveau de preuve (théorème, expérience, non testé).",
@@ -414,5 +423,5 @@ module.exports = function (O) {
     ], M, HAUT + 0.05, W - 2 * M, { fs: 13, colW: [2.1, 3.45, 3.75, 2.83], rowH: 0.36 });
     texte(s, "Le VB n'est présenté ni comme supérieur ni comme inférieur : les lignes « testé » sont l'objet des hypothèses RH1 à RH5.", { x: M, y: 6.33, w: W - 2 * M, h: 0.33, fontSize: 12, italic: true, color: C.BLEU });
     source(s, "Source : mémoire, tableaux 3.1, 3.3 et 5.2 ; sections 1.7.4-1.7.5 et 1.8.6-1.8.7.");
-  }
+  };
 };

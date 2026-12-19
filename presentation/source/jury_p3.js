@@ -5,7 +5,7 @@ module.exports = function (O) {
   const blanc = { couleur: C.BLANC, couleurGras: "BFD4F2", couleurPuce: "BFD4F2" };
 
   // ───────────── 25. Problématique
-  {
+  O.D[25] = (opt = {}) => {
     const s = page({ partie: 4, section: "Partie 5 · Problématique de recherche", titre: "Que gagne-t-on, et que perd-on, en passant de l'EM au VB ?",
       notes: {
         objectif: "Énoncer la problématique exacte du mémoire, la thèse défendue, et les cinq questions de recherche, reformulées à partir des hypothèses RH1 à RH5 (le mémoire pose une seule question générale).",
@@ -41,10 +41,10 @@ module.exports = function (O) {
       texte(s, q[1], { x: M + 7.05, y, w: W - 2 * M - 7.15, h: 0.58, fontSize: 12.5, valign: "middle" });
     });
     source(s, "Source : mémoire, introduction (problématique et thèse défendue) ; questions reformulées à partir du tableau 3.4.");
-  }
+  };
 
   // ───────────── 26. Hypothèses et objectifs
-  {
+  O.D[26] = (opt = {}) => {
     const s = page({ partie: 4, section: "Partie 5 · Hypothèses et objectifs", titre: "Cinq hypothèses de recherche et cinq objectifs spécifiques",
       notes: {
         objectif: "Présenter les cinq hypothèses de recherche telles qu'elles sont écrites dans le mémoire (tableau 3.4), avec leurs tests, et les cinq objectifs spécifiques de l'introduction.",
@@ -71,10 +71,10 @@ module.exports = function (O) {
       "Appliquer aux prix alimentaires du Cameroun ; en tirer un guide de choix avec niveaux de preuve.",
     ], { fs: 12 });
     source(s, "Source : mémoire, introduction et tableau 3.4.");
-  }
+  };
 
   // ───────────── 27. Protocole
-  {
+  O.D[27] = (opt = {}) => {
     const s = page({ partie: 4, section: "Partie 5 · Méthodologie expérimentale", titre: "Un protocole de comparaison équitable : huit bras, mêmes conditions",
       notes: {
         objectif: "Présenter le protocole : les bras comparés, les conditions communes, et la règle unique qui définit K̂.",
@@ -103,10 +103,10 @@ module.exports = function (O) {
     image(s, VISM("boucle_arret"), M + 5.85, HAUT + 3.0, W - 2 * M - 5.85, 1.85);
     texte(s, "Figure 3.6 : critère d'arrêt commun (log-vraisemblance ou ELBO).", { x: M + 5.85, y: HAUT + 4.85, w: W - 2 * M - 5.85, h: 0.3, fontSize: 11, color: C.GRIS, align: "center" });
     source(s, "Source : mémoire, sections 3.9.1 et 3.10, figures 3.5 et 3.6.");
-  }
+  };
 
   // ───────────── 28. Métriques et décision
-  {
+  O.D[28] = (opt = {}) => {
     const s = page({ partie: 4, section: "Partie 5 · Métriques et règle de décision", titre: "Métriques, tests déclarés et verdicts",
       notes: {
         objectif: "Présenter les métriques et la règle de décision statistique : différences appariées, TOST pour l'équivalence, Wilcoxon exact pour les différences, correction de Holm, et les quatre verdicts possibles.",
@@ -149,10 +149,10 @@ module.exports = function (O) {
     rect(s, M, HAUT + 4.45, W - 2 * M, 0.7, C.FONCE);
     texte(s, "Une équivalence non démontrée n'est pas une différence démontrée. Nombre de réplications fixé par un calcul de puissance (≥ 0,8).", { x: M + 0.2, y: HAUT + 4.45, w: W - 2 * M - 0.4, h: 0.7, fontSize: 13.5, color: C.BLANC, valign: "middle" });
     source(s, "Source : mémoire, sections 3.8 et 3.9 ; Schuirmann (1987) ; Holm (1979). * Hubert et Arabie, J. Classification 2 (1985) 193-218, hors bibliographie du mémoire.");
-  }
+  };
 
   // ───────────── 29. Données
-  {
+  O.D[29] = (opt = {}) => {
     const s = page({ partie: 4, section: "Partie 5 · Présentation des jeux de données", titre: "Cinq sources de données, chacune avec un rôle",
       notes: {
         objectif: "Présenter les jeux de données réellement utilisés, avec leur rôle dans la preuve : illustration, confirmation répliquée, données réelles, cas pratique, autre famille de modèles.",
@@ -175,10 +175,10 @@ module.exports = function (O) {
     image(s, FIGM("prix_marches"), M + 8.6, HAUT + 0.05, W - 2 * M - 8.6, 4.4);
     texte(s, "Figure 3.3 : marchés du PAM utilisés (apprentissage et test).", { x: M + 8.6, y: HAUT + 4.5, w: W - 2 * M - 8.6, h: 0.5, fontSize: 11, color: C.GRIS, align: "center" });
     source(s, "Source : mémoire, section 3.7, tableaux 3.6 et 3.7 ; PAM, « Cameroon – Food Prices », HDX, CC BY-IGO ; Lang (1995).");
-  }
+  };
 
   // ───────────── 30. Jeu de référence
-  {
+  O.D[30] = (opt = {}) => {
     const s = page({ partie: 5, section: "Partie 6 · Résultats : illustration sur le jeu de référence", titre: "K surestimé : l'EM garde 6 composantes, le VB en garde 3",
       notes: {
         objectif: "Montrer l'illustration de l'élagage sur le jeu de référence, en précisant qu'il s'agit d'une exécution unique et d'une comparaison volontairement défavorable à l'EM.",
@@ -204,10 +204,10 @@ module.exports = function (O) {
     image(s, FIGM("fig04"), M + 6.3, HAUT + 0.05, W - 2 * M - 6.3, 4.5);
     texte(s, "Figure 4.1 : EM à six composantes (gauche) et VB qui n'en retient que trois (droite).", { x: M + 6.3, y: HAUT + 4.6, w: W - 2 * M - 6.3, h: 0.5, fontSize: 11, color: C.GRIS, align: "center" });
     source(s, "Source : mémoire, section 4.2.2, tableau 4.3 et figure 4.1 (implémentation PyTorch, exécution unique).");
-  }
+  };
 
   // ───────────── 31. Hyperparamètres (RH2)
-  {
+  O.D[31] = (opt = {}) => {
     const s = page({ partie: 5, section: "Partie 6 · Résultats : influence des hyperparamètres (RH2)", titre: "Le choix de K se déplace vers α₀ et le seuil d'activité",
       notes: {
         objectif: "Montrer les résultats qui soutiennent RH2 : α₀ explique la majeure partie de la variance de K̂, K̂ dépend du seuil d'activité, et le K du VB varie plus entre priors plausibles que celui de l'EM entre ses propres choix.",
@@ -243,10 +243,10 @@ module.exports = function (O) {
     carte(s, M + 6.9, HAUT + 2.1, W - 2 * M - 6.9, 1.35, "HS3 (K sous-estimé) : non tranché", ["Écarts d'ARI 0,050 ; 0,041 ; 0,093 : équivalence non démontrée."], { fs: 12.5, couleur: C.GRIS });
     carte(s, M + 6.9, HAUT + 3.6, W - 2 * M - 6.9, 1.55, "S8 (seuil d/2, descriptif)", ["Le champ moyen reproduit l'ordre des seuils entre covariances, mais transite au-dessus de d/2."], { fs: 12.5, couleur: C.BLEU });
     source(s, "Source : mémoire, tableaux 4.10 (S9), 4.11 (S10), 4.14 (HP5) et 4.9 (HS3) ; section 5.2.");
-  }
+  };
 
   // ───────────── 32. Scénarios S1 à S10
-  {
+  O.D[32] = (opt = {}) => {
     const s = page({ partie: 5, section: "Partie 6 · Résultats : scénarios confirmatoires S1 à S10", titre: "Équivalence si séparés, VB meilleur si chevauchement, moins de dégénérescences",
       notes: {
         objectif: "Présenter les décisions des scénarios répliqués (110 réplications par point) pour RH1 et RH4, en séparant les décisions conformes, non tranchées et les différences sans sens prédit.",
@@ -274,10 +274,10 @@ module.exports = function (O) {
     rect(s, M, HAUT + 4.2, W - 2 * M, 0.95, C.FONCE);
     texte(s, "RH1 : 11 conformes, 0 contraire, 3 non tranchées, 6 différences sans sens prédit (sur 20). RH4 (S6) : 5 conformes sur 5. Le sens de l'écart dépend du contexte.", { x: M + 0.2, y: HAUT + 4.2, w: W - 2 * M - 0.4, h: 0.95, fontSize: 13.5, color: C.BLANC, valign: "middle" });
     source(s, "Source : mémoire, tableau 4.9 et lecture des décisions (section 4.3.1) ; 110 réplications par point, p de Holm.");
-  }
+  };
 
   // ───────────── 33. Iris (réserve)
-  {
+  O.D[33] = (opt = {}) => {
     const s = page({ partie: 5, reserve: true, section: "Partie 6 · Résultats : données réelles Iris", titre: "Iris : même qualité de partition, K̂ différents",
       notes: {
         objectif: "Diapositive de réserve : présenter la validation sur Iris, premier jeu réel aux groupes qui se chevauchent.",
@@ -303,10 +303,10 @@ module.exports = function (O) {
     ], { fs: 13 });
     carte(s, M + 7.45, HAUT + 0.1, W - 2 * M - 7.45, 2.2, "Jeu Iris (Fisher 1936)", ["N = 150 fleurs, D = 4 mesures, 3 espèces.", "Fichier UCI versionné, étiquettes connues."], { fs: 13 });
     source(s, "Source : mémoire, section 4.2.9 et tableau 4.8 ; Fisher (1936).");
-  }
+  };
 
   // ───────────── 34. Prix au Cameroun
-  {
+  O.D[34] = (opt = {}) => {
     const s = page({ partie: 5, section: "Partie 6 · Résultats : cas pratique des prix au Cameroun", titre: "Régimes de tension des prix : 2 régimes (EM-BIC), 4 ou 8 (VB)",
       notes: {
         objectif: "Présenter les résultats du cas pratique : nombre de régimes retenus, qualité de prévision, équivalences non démontrées, et confrontation qualitative aux épisodes datés.",
@@ -343,10 +343,10 @@ module.exports = function (O) {
     ], M + 5.75, HAUT + 3.5, W - 2 * M - 5.75, { fs: 11 });
     texte(s, "Lecture qualitative, non une validation statistique.", { x: M + 5.75, y: HAUT + 4.75, w: W - 2 * M - 5.75, h: 0.35, fontSize: 11.5, italic: true, color: C.GRIS });
     source(s, "Source : mémoire, section 4.4, tableaux 4.15, 4.16 et 4.18, figure 4.4 ; données PAM (HDX).");
-  }
+  };
 
   // ───────────── 35. Incertitude (RH3)
-  {
+  O.D[35] = (opt = {}) => {
     const s = page({ partie: 5, section: "Partie 6 · Résultats : intervalles à 90 % et couverture (RH3)", titre: "Aucun intervalle n'atteint 90 % ; ceux du VB couvrent le moins",
       notes: {
         objectif: "Présenter la couverture empirique des intervalles à 90 % (HP6) : le VB sous-couvre fortement, comme prévu ; mais le bootstrap de l'EM sous-couvre aussi, ce qui rend contraires quatre décisions de RH3.",
@@ -379,10 +379,10 @@ module.exports = function (O) {
     carte(s, M + 8.75, HAUT, W - 2 * M - 8.75, 2.4, "Conformes (4)", ["VB < 90 % (π et μ).", "VB < bootstrap EM-BIC : −21,5 points (π), −14,6 points (μ)."], { fs: 12.5, couleur: C.VERT });
     carte(s, M + 8.75, HAUT + 2.55, W - 2 * M - 8.75, 2.6, "Contraires (4)", ["Le bootstrap de l'EM est lui aussi sous 90 % (EM-BIC et EM-K) : RH3 le supposait proche du nominal.", "Seules décisions contraires du mémoire."], { fs: 12.5, couleur: C.ROUGE });
     source(s, "Source : mémoire, tableau 4.14 (HP6) et section 5.2 ; couverture inconditionnelle, appariement hongrois, bootstrap par grappes.");
-  }
+  };
 
   // ───────────── 36. Coût (réserve)
-  {
+  O.D[36] = (opt = {}) => {
     const s = page({ partie: 5, reserve: true, section: "Partie 6 · Résultats : temps d'exécution (RH5)", titre: "Coût par itération contre temps total jusqu'au modèle",
       notes: {
         objectif: "Diapositive de réserve : présenter les résultats de coût, en séparant le coût par itération et le temps total jusqu'au modèle final.",
@@ -411,10 +411,10 @@ module.exports = function (O) {
     image(s, FIGM("fig07"), M + 7.15, HAUT + 0.05, W - 2 * M - 7.15, 4.45);
     texte(s, "Figure 4.2 : temps selon N et D (rapport VB / EM indiqué).", { x: M + 7.15, y: HAUT + 4.55, w: W - 2 * M - 7.15, h: 0.5, fontSize: 11, color: C.GRIS, align: "center" });
     source(s, "Source : mémoire, tableaux 4.5, 4.12 et 4.14 (HP4), figure 4.2.");
-  }
+  };
 
   // ───────────── 37. Texte (réserve)
-  {
+  O.D[37] = (opt = {}) => {
     const s = page({ partie: 5, reserve: true, section: "Partie 6 · Résultats : pLSA contre LDA (20 Newsgroups)", titre: "Le prior de Dirichlet limite le surapprentissage à petit N",
       notes: {
         objectif: "Diapositive de réserve : présenter la comparaison pLSA contre LDA (HT1), qui teste l'effet d'un prior de Dirichlet dans une autre famille de modèles.",
@@ -443,10 +443,10 @@ module.exports = function (O) {
     image(s, VISM("plsa_lda"), M + 7.25, HAUT + 0.05, W - 2 * M - 7.25, 4.45);
     texte(s, "Figure 3.4 : modèles graphiques du pLSA et de la LDA.", { x: M + 7.25, y: HAUT + 4.55, w: W - 2 * M - 7.25, h: 0.5, fontSize: 11, color: C.GRIS, align: "center" });
     source(s, "Source : mémoire, section 4.5, tableaux 4.19 et 4.20 ; Hofmann (1999) ; Blei, Ng et Jordan (2003).");
-  }
+  };
 
   // ───────────── 38. Bilan
-  {
+  O.D[38] = (opt = {}) => {
     const s = page({ partie: 6, section: "Partie 7 · Discussion", titre: "Bilan des 63 décisions et guide de choix",
       notes: {
         objectif: "Donner le bilan chiffré des hypothèses et le traduire en guide de choix pratique, avec niveau de preuve.",
@@ -479,10 +479,10 @@ module.exports = function (O) {
       ["D > 20, très grand N", "non testé", "non testé"],
     ], M + 6.55, HAUT + 0.35, W - 2 * M - 6.55, { fs: 10.5, colW: [1.6, 3.15, 0.83] });
     source(s, "Source : mémoire, tableaux 5.1 et 5.3 ; section 5.6.");
-  }
+  };
 
   // ───────────── 39. Limites
-  {
+  O.D[39] = (opt = {}) => {
     const s = page({ partie: 6, section: "Partie 7 · Limites de l'étude", titre: "Ce que les résultats ne permettent pas de conclure",
       notes: {
         objectif: "Présenter honnêtement les limites, avant que le jury ne les relève : portée du VB étudié, non tranchés, cas des prix, constats non démontrés, temps.",
@@ -507,10 +507,10 @@ module.exports = function (O) {
       carte(s, M + col * 6.1, HAUT + 0.05 + lig * 1.72, 5.95, 1.6, l[0], [l[1]], { puces: false, fs: 12.5, couleur: i === 3 ? C.AMBRE : C.BLEU });
     });
     source(s, "Source : mémoire, sections 3.13 et 5.4 ; conclusion générale (limites du travail).");
-  }
+  };
 
   // ───────────── 40. Conclusion et perspectives
-  {
+  O.D[40] = (opt = {}) => {
     const s = page({ partie: 6, section: "Partie 7 · Conclusion générale et perspectives", titre: "Conclusion : un déplacement, pas une victoire",
       notes: {
         objectif: "Conclure avec la phrase centrale, rappeler les contributions et ouvrir les perspectives.",
@@ -539,9 +539,10 @@ module.exports = function (O) {
       ["Applicatives : ", "CEMAC et bassin du lac Tchad ; confrontation aux phases du Cadre Harmonisé."],
     ], { fs: 12.5, couleur: C.AMBRE });
     source(s, "Source : mémoire, conclusion générale et perspectives.");
-  }
+  };
 
   // ───────────── 41-42. Bibliographie
+  O.D[41] = (opt = {}) => {
   const biblio = [
     "H. Attias, « A variational Bayesian framework for graphical models », NIPS 12, MIT Press, 2000, p. 209-215 (cité pour l'historique, non consulté).",
     "L. E. Baum, T. Petrie, G. Soules et N. Weiss, « A maximization technique occurring in the statistical analysis of probabilistic functions of Markov chains », Ann. Math. Stat., vol. 41, no 1, p. 164-171, 1970.",
@@ -587,12 +588,14 @@ module.exports = function (O) {
     "B. Wang et D. M. Titterington, « Inadequacy of interval estimates corresponding to variational Bayesian approximations », AISTATS 2005 (cité d'après Blei et al. 2017, non consulté).",
     "C. F. J. Wu, « On the convergence properties of the EM algorithm », Ann. Stat., vol. 11, no 1, p. 95-103, 1983.",
   ];
-  const moitie = Math.ceil(biblio.length / 2);
-  [biblio.slice(0, moitie), biblio.slice(moitie)].forEach((liste, p) => {
-    const s = page({ partie: 6, section: "Bibliographie (" + (p + 1) + "/2)", titre: "Références citées dans la présentation",
+  const choisie = opt.choix ? biblio.filter((r) => opt.choix.some((k) => r.includes(k))) : biblio;
+  const moitie = opt.choix ? choisie.length : Math.ceil(choisie.length / 2);
+  const pages = opt.choix ? [choisie] : [choisie.slice(0, moitie), choisie.slice(moitie)];
+  pages.forEach((liste, p) => {
+    const s = page({ partie: 6, section: opt.choix ? "Bibliographie" : "Bibliographie (" + (p + 1) + "/2)", titre: "Références citées dans la présentation",
       notes: {
         objectif: "Donner la bibliographie complète des références citées dans les diapositives.",
-        oral: "Les références marquées d'un astérisque ne figurent pas dans la bibliographie du mémoire : je les ai ajoutées pour l'historique et les définitions (Newcomb, Pearson, Day, Rubin 1976, Schwarz, Kullback et Leibler, Hubert et Arabie, Saul et al., Jaakkola et Jordan, Ghahramani et Beal, Beal, Wainwright et Jordan), et j'ai vérifié pour chacune les auteurs, l'année, le titre et la revue. Les autres sont les entrées de la bibliographie du mémoire. Deux références du mémoire sont citées d'après des sources secondaires et signalées comme non consultées : Attias (2000) et Wang et Titterington (2005).",
+        oral: (opt.choix ? "Cette page donne les références citées sur les diapositives de l'exposé ; la liste complète est dans la bibliographie du mémoire, et les diapositives de réserve citent en plus Hofmann (1999), Lang (1995), Louis (1982), Meng et Rubin (1991) et Wang et Titterington (2005). Les références d'historique citées seulement à l'oral (Rubin 1976, Saul et al. 1996, Jaakkola et Jordan 2000, Wainwright et Jordan 2008) ont aussi été vérifiées. " : "") + "Les références marquées d'un astérisque ne figurent pas dans la bibliographie du mémoire : je les ai ajoutées pour l'historique et les définitions (Newcomb, Pearson, Day, Rubin 1976, Schwarz, Kullback et Leibler, Hubert et Arabie, Saul et al., Jaakkola et Jordan, Ghahramani et Beal, Beal, Wainwright et Jordan), et j'ai vérifié pour chacune les auteurs, l'année, le titre et la revue. Les autres sont les entrées de la bibliographie du mémoire. Deux références du mémoire sont citées d'après des sources secondaires et signalées comme non consultées : Attias (2000) et Wang et Titterington (2005).",
         questions: [["Avez-vous lu toutes ces références ?", "Celles marquées « non consulté » ne l'ont pas été (Attias 2000, Wang et Titterington 2005) et je ne leur attribue aucun résultat que je n'ai pas vérifié dans des sources secondaires. Les références ajoutées pour l'historique ont été vérifiées pour leurs données bibliographiques ; je n'en tire que leur apport principal, largement documenté."]],
       } });
     const demi = Math.ceil(liste.length / 2);
@@ -602,13 +605,14 @@ module.exports = function (O) {
         const etoile = r.startsWith("* ");
         runs.push({ text: etoile ? r.slice(2) : r, options: { color: etoile ? C.BLEU : C.INK, breakLine: i < col.length - 1 } });
       });
-      s.addText(runs, { x: M + c * 6.1, y: HAUT, w: 5.95, h: BAS - HAUT - 0.35, isTextBox: true, fontFace: B, fontSize: 9.5, margin: 0, valign: "top", paraSpaceAfter: 4 });
+      s.addText(runs, { x: M + c * 6.1, y: HAUT, w: 5.95, h: BAS - HAUT - 0.35, isTextBox: true, fontFace: B, fontSize: opt.fs || 9.5, margin: 0, valign: "top", paraSpaceAfter: 4 });
     });
-    texte(s, "En bleu : références hors bibliographie du mémoire, vérifiées (auteurs, année, titre, revue). Les autres sont celles du mémoire.", { x: M, y: 6.4, w: W - 2 * M, h: 0.3, fontSize: 10.5, italic: true, color: C.BLEU });
+    texte(s, "En bleu : références hors bibliographie du mémoire, vérifiées (auteurs, année, titre, revue). Les autres sont celles du mémoire." + (opt.choix ? " Liste complète : bibliographie du mémoire." : ""), { x: M, y: 6.4, w: W - 2 * M, h: 0.3, fontSize: 10.5, italic: true, color: C.BLEU });
   });
+  };
 
   // ───────────── 43. Remerciements
-  {
+  O.D[43] = (opt = {}) => {
     const s = page({ partie: -1, section: "Fin de la présentation", titre: "Remerciements",
       notes: {
         objectif: "Remercier le jury et ouvrir la séance de questions.",
@@ -620,5 +624,5 @@ module.exports = function (O) {
     texte(s, "Je suis prêt à répondre à vos questions.", { x: M, y: HAUT + 1.8, w: W - 2 * M, h: 0.8, fontSize: 20, color: "BFD4F2", align: "center", valign: "middle" });
     texte(s, "KANA TIODONG Icare Brichel · Master SDIA · ENSPD, Université de Douala\nSous la co-direction du Prof. Dr. habil. P. Njionou Sadjang et du Prof. Patrice Takam Soh", { x: M, y: HAUT + 3.3, w: W - 2 * M, h: 0.9, fontSize: 15, color: C.FONCE, align: "center" });
     texte(s, "« Le VB ne bat pas systématiquement l'EM classique ; il déplace en partie le choix du nombre de groupes vers ses réglages et ses hypothèses a priori. »", { x: M + 1, y: HAUT + 4.3, w: W - 2 * M - 2, h: 0.8, fontSize: 14, italic: true, color: C.GRIS, align: "center" });
-  }
+  };
 };

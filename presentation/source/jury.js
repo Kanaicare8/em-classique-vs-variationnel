@@ -5,6 +5,7 @@ const O = require("./jury_outils");
 require("./jury_p1")(O);
 require("./jury_p2")(O);
 require("./jury_p3")(O);
+for (let n = 1; n <= 43; n++) if (n !== 42) O.D[n]();
 
 const SORTIE = path.resolve(process.argv[2] || path.join(__dirname, "..", "Soutenance_jury_Icare.pptx"));
 O.pres.writeFile({ fileName: SORTIE }).then(() => {

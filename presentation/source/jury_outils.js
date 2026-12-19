@@ -52,13 +52,20 @@ function eq(s, nom, x, y, o = {}) {
   s.addImage({ path: p, x: x + dx, y, w, h, altText: "Équation " + nom });
   return { w, h, x: x + dx };
 }
-function texte(s, t, o) { s.addText(t, Object.assign({ isTextBox: true, fontFace: B, fontSize: 16, color: C.INK, margin: 0, valign: "top" }, o)); }
+// Renvois « diapositive N » : renumérotés selon O.MAP (version courte), inchangés sinon
+const ETAT = { MAP: null };
+function renum(t) {
+  if (!ETAT.MAP || typeof t !== "string") return t;
+  return t.replace(/(diapositives? |diapos )(\d+(?:(?: et | à |-|, )\d+)*)/g, (m, mot, nums) => mot + nums.replace(/\d+/g, (n) => String(ETAT.MAP[n] || n)));
+}
+function texte(s, t, o) { if (!o.brut) t = renum(t); s.addText(t, Object.assign({ isTextBox: true, fontFace: B, fontSize: 16, color: C.INK, margin: 0, valign: "top" }, o)); }
 function rect(s, x, y, w, h, c, o = {}) { s.addShape(pres.shapes.RECTANGLE, Object.assign({ x, y, w, h, fill: { color: c }, line: { color: o.bord || c, width: o.bord ? 1 : 0 } }, o.extra || {})); }
 // Paragraphes à début gras : [["Début", " suite"], "simple"]
 function points(s, items, x, y, w, h, fs = 15, o = {}) {
   const runs = [];
   items.forEach((it, i) => {
-    const [gras, suite] = Array.isArray(it) ? it : ["", it];
+    let [gras, suite] = Array.isArray(it) ? it : ["", it];
+    suite = renum(suite);
     const fin = i < items.length - 1;
     const puce = o.puces === false ? "" : "▪ ";
     if (puce) runs.push({ text: puce, options: { color: o.couleurPuce || C.CLAIR } });
@@ -106,7 +113,7 @@ function notes(n) {
     n.questions.forEach(([q, r], i) => { L.push("Q" + (i + 1) + ". " + q); L.push("R. " + r); });
   }
   if (n.renvoi) { L.push(""); L.push("RENVOI AU MÉMOIRE : " + n.renvoi); }
-  return L.join("\n");
+  return n.brut ? L.join("\n") : renum(L.join("\n"));
 }
 
 let numero = 0;
@@ -139,4 +146,4 @@ function page(d) {
 
 function couverture(titre) { numero += 1; REGISTRE.push({ numero, titre, reserve: false }); }
 
-module.exports = { couverture, pres, C, H, B, W, HT, M, HAUT, BAS, EQ, VIS, VISM, FIGM, LOGO, image, eq, texte, rect, points, carte, etiquette, source, tableau, notes, page, REGISTRE, RACINE };
+module.exports = { D: {}, ETAT, renum, couverture, pres, C, H, B, W, HT, M, HAUT, BAS, EQ, VIS, VISM, FIGM, LOGO, image, eq, texte, rect, points, carte, etiquette, source, tableau, notes, page, REGISTRE, RACINE };
